@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { CartContext } from "./useCart";
 
 const STORAGE_KEY = "chetrefyl_cart_v1";
-
-const CartContext = createContext(null);
 
 function loadInitialCart() {
   try {
@@ -121,12 +120,4 @@ export function CartProvider({ children }) {
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) {
-    throw new Error("useCart must be used inside CartProvider");
-  }
-  return ctx;
 }

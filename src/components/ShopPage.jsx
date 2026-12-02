@@ -24,7 +24,7 @@ import {
   splitProductTitle,
 } from "../data/catalog";
 import { BRAND } from "../data/storeConfig";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import BrandLogo from "./BrandLogo";
 import SiteFooter from "./SiteFooter";
 import useScrolled from "../hooks/useScrolled";

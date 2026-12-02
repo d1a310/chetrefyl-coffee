@@ -26,7 +26,8 @@ import {
   TypeCycle,
 } from "./components/RoasteryShowcase";
 import useScrolled from "./hooks/useScrolled";
-import { CartProvider, useCart } from "./context/CartContext";
+import { CartProvider } from "./context/CartContext";
+import { useCart } from "./context/useCart";
 import { CATALOG_PRODUCTS } from "./data/catalog";
 import { BRAND } from "./data/storeConfig";
 

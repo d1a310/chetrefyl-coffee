@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   X,
 } from "lucide-react";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import { formatTRY } from "../data/catalog";
 import { BRAND, buildWhatsAppOrderUrl } from "../data/storeConfig";
 import "./CartDrawer.css";

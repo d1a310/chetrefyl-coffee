@@ -19,7 +19,7 @@ import CoffeeStage3D from "./CoffeeStage3D";
 import BrandLogo from "./BrandLogo";
 import SiteFooter from "./SiteFooter";
 import useScrolled from "../hooks/useScrolled";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import { BRAND } from "../data/storeConfig";
 
 function handleCardSpotlight(e) {
