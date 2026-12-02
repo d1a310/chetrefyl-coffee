@@ -11,7 +11,7 @@ import {
 } from "./textures";
 
 const MAX_LIVE_PARTICLES_DESKTOP = 175;
-const MAX_LIVE_PARTICLES_MOBILE = 60;
+const MAX_LIVE_PARTICLES_MOBILE = 80;
 
 const COPPER_NORMAL_SCALE = new THREE.Vector2(0.35, 0.35);
 const SCOOP_BEAN_NORMAL_SCALE = new THREE.Vector2(0.42, 0.42);

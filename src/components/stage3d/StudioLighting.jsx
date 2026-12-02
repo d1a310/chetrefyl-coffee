@@ -239,7 +239,7 @@ export default function StudioLighting({
     }
   });
 
-  const shadowRes = isMobile ? 512 : isTablet ? 1024 : 2048;
+  const shadowRes = isMobile ? 1024 : isTablet ? 1024 : 2048;
 
   return (
     <>
@@ -260,7 +260,7 @@ export default function StudioLighting({
         distance={14}
         decay={1.4}
         color="#ffe4bc"
-        castShadow={!isMobile}
+        castShadow
         shadow-mapSize-width={shadowRes}
         shadow-mapSize-height={shadowRes}
         shadow-camera-near={1.6}
@@ -315,7 +315,7 @@ export default function StudioLighting({
       )}
 
       <LuxuryStudioAtmosphere />
-      <AromaMotes count={isMobile ? 10 : 30} />
+      <AromaMotes count={isMobile ? 18 : 30} />
     </>
   );
 }

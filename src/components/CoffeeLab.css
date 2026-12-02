@@ -4722,12 +4722,12 @@
   }
 }
 
-/* Sticky Live 3D Stage on Portrait Tablets & Phones (tall enough viewports)
-   so tapping "Harmana ekle" shows live 3D beans pouring right above your thumb! */
-@media (max-width: 1024px) and (min-height: 580px) {
+/* Sticky Live 3D Stage on tall Portrait Tablets & Modern Phones (>= 720px height)
+   so tapping "Harmana ekle" shows crisp 3D pours right above your thumb without squishing */
+@media (max-width: 1024px) and (min-height: 720px) {
   .blend-stage {
     position: sticky !important;
-    top: 80px !important;
+    top: 76px !important;
     z-index: 30 !important;
     box-shadow:
       0 18px 44px rgba(18, 8, 2, 0.52),
@@ -4740,9 +4740,9 @@
 
   .blend-canvas-wrap {
     aspect-ratio: auto !important;
-    height: clamp(225px, 31dvh, 300px) !important;
-    min-height: 215px !important;
-    max-height: 310px !important;
+    height: clamp(250px, 34dvh, 320px) !important;
+    min-height: 245px !important;
+    max-height: 330px !important;
   }
 }
 
@@ -4764,10 +4764,10 @@
   }
 
   .blend-canvas-wrap {
-    aspect-ratio: auto !important;
-    height: clamp(190px, 28dvh, 244px) !important;
-    min-height: 184px !important;
-    max-height: 248px !important;
+    aspect-ratio: 4 / 3 !important;
+    height: clamp(245px, 34dvh, 295px) !important;
+    min-height: 240px !important;
+    max-height: 310px !important;
   }
 
   .blend-stage-footer {

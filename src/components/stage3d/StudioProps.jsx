@@ -446,7 +446,7 @@ export function WoodenTable({
         scale={7.4}
         blur={1.55}
         far={1.8}
-        resolution={isMobile ? 192 : 384}
+        resolution={isMobile ? 256 : 384}
         color="#040100"
       />
 

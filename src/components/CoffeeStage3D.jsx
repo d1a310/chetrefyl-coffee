@@ -164,11 +164,7 @@ function CinematicCameraRig({ controlsRef, cameraPreset = "studio", isPouring = 
 
     const preset = CAMERA_PRESETS[cameraPreset] || CAMERA_PRESETS.studio;
     const aspect = state.size.width / Math.max(1, state.size.height);
-
-    // Adapt seamlessly for tall portrait viewports AND wide short sticky phone stages
-    const portraitScale = aspect < 1.35 ? Math.min(1.52, 1.35 / Math.max(0.62, aspect)) : 1;
-    const wideScale = aspect > 1.72 ? Math.min(1.16, aspect / 1.72) : 1;
-    const aspectScale = Math.max(portraitScale, wideScale);
+    const aspectScale = aspect < 1.35 ? Math.min(1.42, 1.35 / Math.max(0.75, aspect)) : 1;
 
     const pushProgress = Math.min(1, t / 3.6);
     const introOffset = cameraPreset === "studio" ? 1 - Math.pow(1 - pushProgress, 3) : 1;
@@ -176,11 +172,11 @@ function CinematicCameraRig({ controlsRef, cameraPreset = "studio", isPouring = 
 
     const baseZ =
       (preset.pos[2] + (1 - introOffset) * 0.38 + pourZoom) *
-      (cameraPreset === "top" ? Math.min(1.24, aspectScale) : aspectScale);
+      (cameraPreset === "top" ? Math.min(1.22, aspectScale) : aspectScale);
     const baseY =
       preset.pos[1] +
       (1 - introOffset) * 0.05 +
-      (cameraPreset === "studio" ? (portraitScale - 1) * 0.22 : 0);
+      (cameraPreset === "studio" ? (aspectScale - 1) * 0.2 : 0);
 
     const swayX = preset.pos[0] + Math.sin(t * 0.34) * preset.sway;
     const swayY = baseY + Math.cos(t * 0.27) * (preset.sway * 0.35);
@@ -383,15 +379,15 @@ export default function CoffeeStage3D({
         <Canvas
           key={remountKey}
           frameloop={shouldRenderFrame ? "always" : "never"}
-          shadows={viewport.isMobile ? false : { type: THREE.PCFShadowMap }}
-          dpr={viewport.isMobile ? [1, 1.1] : viewport.isTablet ? [1, 1.25] : [1, 1.45]}
-          camera={{ position: [0.05, 0.47, viewport.isMobile ? 5.9 : 5.34], fov: 30, near: 0.1, far: 28 }}
+          shadows={{ type: THREE.PCFShadowMap }}
+          dpr={viewport.isMobile ? [1, 1.5] : viewport.isTablet ? [1, 1.5] : [1, 1.6]}
+          camera={{ position: [0.05, 0.44, viewport.isMobile ? 5.55 : 5.34], fov: 30, near: 0.1, far: 28 }}
           gl={{
             antialias: true,
             powerPreference: viewport.isMobile ? "default" : "high-performance",
             preserveDrawingBuffer: false,
             toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.22,
+            toneMappingExposure: 1.24,
           }}
           onCreated={handleCanvasCreated}
         >
@@ -404,7 +400,7 @@ export default function CoffeeStage3D({
 
             <StudioLighting
               isPouring={isPouring}
-              hdrUrl={viewport.isMobile ? null : manifest.hdr}
+              hdrUrl={manifest.hdr}
               isMobile={viewport.isMobile}
               isTablet={viewport.isTablet}
             />
@@ -437,8 +433,8 @@ export default function CoffeeStage3D({
               />
             </Physics>
 
-            {!viewport.isMobile && manifest.models?.grinder ? (
-              <Suspense fallback={<VintageHandGrinder />}>
+            {manifest.models?.grinder ? (
+              <Suspense fallback={null}>
                 <GlbAsset
                   url={manifest.models.grinder}
                   targetSize={1.12}
@@ -453,8 +449,8 @@ export default function CoffeeStage3D({
               <VintageHandGrinder />
             )}
 
-            {!viewport.isMobile && manifest.models?.mug ? (
-              <Suspense fallback={<SteamingCoffeeMug />}>
+            {manifest.models?.mug ? (
+              <Suspense fallback={null}>
                 <group position={[1.56, -1.34, -0.45]}>
                   <GlbAsset
                     url={manifest.models.mug}

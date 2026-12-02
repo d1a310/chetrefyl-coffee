@@ -839,6 +839,8 @@ button.shop-runway-tile {
   position: sticky;
   top: 90px;
   z-index: 45;
+  min-width: 0;
+  max-width: 100%;
   padding: 18px 22px;
   margin-bottom: 44px;
   border-radius: var(--radius-card);
