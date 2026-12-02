@@ -4693,6 +4693,20 @@
     display: none !important;
   }
 
+  .blend-intro {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-height: 0 !important;
+    padding: 26px 0 18px !important;
+    gap: 14px !important;
+  }
+
+  .blend-intro-side {
+    flex-wrap: wrap;
+    white-space: normal !important;
+    padding-bottom: 0;
+  }
+
   .blend-control {
     top: auto !important;
     position: relative !important;
@@ -4805,9 +4819,43 @@
     font-size: 11.5px;
   }
 
+  .blend-workspace {
+    width: calc(100% - 20px) !important;
+    gap: 16px !important;
+  }
+
+  .blend-products-heading,
+  .composition-heading-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .blend-mode-switch {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
   .blend-mode-switch button {
     min-height: 44px;
     font-size: 12px;
+    justify-content: center;
+  }
+
+  .grind-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .product-add-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .selected-info {
+    min-width: 0;
+    flex: 1 1 140px;
   }
 
   .blend-name-section input {

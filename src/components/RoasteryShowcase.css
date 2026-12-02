@@ -444,7 +444,22 @@
   }
 
   .orbit-detail-card {
-    padding: 24px 20px;
+    padding: 20px 16px;
+  }
+
+  .orbit-detail-card h3 {
+    font-size: clamp(24px, 7.2vw, 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .orbit-detail-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .orbit-dots {
+    justify-content: center;
   }
 
   .orbit-detail-footer .primary-button {
@@ -454,16 +469,16 @@
 
   .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
   .metric-card {
-    padding: 20px 16px;
+    padding: 16px 13px;
     border-radius: 18px;
   }
 
   .metric-value {
-    font-size: 32px;
+    font-size: clamp(22px, 6.6vw, 30px);
   }
 }
 

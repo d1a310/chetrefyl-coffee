@@ -22,10 +22,16 @@ const EXTRUSION_LAYERS = Array.from({ length: 6 }, (_, idx) => {
  * top-left navbar logo slot as the warm espresso veil dissolves.
  */
 export default function IntroSplash() {
-  const [phase, setPhase] = useState("active"); // "active" | "morphing" | "exiting" | "done"
+  const [phase, setPhase] = useState(() => {
+    try {
+      return window.sessionStorage.getItem("chetrefyl_intro_seen") ? "done" : "active";
+    } catch {
+      return "active";
+    }
+  });
   const [flightStyle, setFlightStyle] = useState(null);
   const logoRef = useRef(null);
-  const phaseRef = useRef("active");
+  const phaseRef = useRef(phase);
   const isDone = phase === "done";
 
   const beginMorphToNavbar = useCallback(() => {
@@ -78,7 +84,7 @@ export default function IntroSplash() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const morphDelay = reduced ? 480 : 1920;
+    const morphDelay = reduced ? 360 : 1120;
     const morphTimer = window.setTimeout(() => {
       if (reduced) {
         setPhase("exiting");
@@ -103,11 +109,25 @@ export default function IntroSplash() {
 
   useEffect(() => {
     if (phase === "morphing") {
-      const finishTimer = window.setTimeout(() => setPhase("done"), 880);
+      const finishTimer = window.setTimeout(() => {
+        try {
+          window.sessionStorage.setItem("chetrefyl_intro_seen", "1");
+        } catch {
+          // ignore private storage blocks
+        }
+        setPhase("done");
+      }, 600);
       return () => window.clearTimeout(finishTimer);
     }
     if (phase === "exiting") {
-      const finishTimer = window.setTimeout(() => setPhase("done"), 560);
+      const finishTimer = window.setTimeout(() => {
+        try {
+          window.sessionStorage.setItem("chetrefyl_intro_seen", "1");
+        } catch {
+          // ignore private storage blocks
+        }
+        setPhase("done");
+      }, 360);
       return () => window.clearTimeout(finishTimer);
     }
     return undefined;

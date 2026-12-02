@@ -115,10 +115,11 @@
 .footer-spotlight-base,
 .footer-spotlight-lit {
   grid-area: 1 / 1;
+  max-width: 100%;
   font-family: var(--serif);
-  font-size: clamp(68px, 15vw, 230px);
+  font-size: clamp(38px, 12.6vw, 220px);
   font-weight: 500;
-  line-height: 0.92;
+  line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: lowercase;
   white-space: nowrap;

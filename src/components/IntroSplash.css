@@ -227,7 +227,7 @@
     transparent 70%
   );
   pointer-events: none;
-  animation: introAuraBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introAuraBlink 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* 3D Perspective Stage + FLIP Flight Vector */
@@ -241,8 +241,8 @@
   perspective: 1150px;
   perspective-origin: 50% 48%;
   transition:
-    transform 0.82s cubic-bezier(0.65, 0, 0.35, 1),
-    opacity 0.25s ease 0.62s;
+    transform 0.56s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.2s ease 0.4s;
 }
 
 .intro-splash.is-morphing .intro-scene {
@@ -258,11 +258,11 @@
 /* True 3D Logo Pivot Container */
 .intro-logo-3d {
   position: relative;
-  width: clamp(270px, 44vw, 440px);
+  width: clamp(190px, 64vw, 420px);
   aspect-ratio: 992 / 599;
   transform-style: preserve-3d;
   will-change: transform;
-  animation: intro3DTurn 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: intro3DTurn 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .intro-logo-layer {
@@ -292,20 +292,20 @@
 .intro-logo-extrude {
   transform: translateZ(var(--z));
   opacity: var(--layer-op);
-  animation: introExtrudeBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introExtrudeBlink 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Separate golden bloom halo BEHIND the razor-sharp face so typography stays ultra-crisp */
 .intro-logo-glow {
   transform: translateZ(-0.6px) scale(1.025);
   filter: blur(8px);
-  animation: introGlowBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introGlowBlink 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Razor-sharp crisp front face — zero heavy glow blur washing over letters */
 .intro-logo-face {
   transform: translateZ(0px);
-  animation: introFaceBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introFaceBlink 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Specular gold sheen masked strictly to the logo silhouette */
@@ -330,17 +330,17 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  animation: introSheenGlide 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introSheenGlide 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Soft floating amber light reflection positioned outside FLIP box geometry */
 .intro-floor-glow {
   position: absolute;
-  top: calc(100% + 22px);
+  top: calc(100% + 18px);
   left: 50%;
-  margin-left: calc(clamp(190px, 34vw, 320px) * -0.5);
-  width: clamp(190px, 34vw, 320px);
-  height: 28px;
+  margin-left: calc(clamp(160px, 50vw, 320px) * -0.5);
+  width: clamp(160px, 50vw, 320px);
+  height: 24px;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
@@ -349,7 +349,7 @@
     transparent 74%
   );
   pointer-events: none;
-  animation: introAuraBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: introAuraBlink 1.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .intro-skip-btn {

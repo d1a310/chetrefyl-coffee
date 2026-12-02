@@ -1122,6 +1122,8 @@ a {
 .section-kicker {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
   padding-bottom: 19px;
   border-bottom: 1px solid rgba(70, 55, 42, .2);
   color: #796f63;
@@ -1280,6 +1282,8 @@ a {
 .story-footer {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   padding: 20px 0;
   border-top: 1px solid rgba(40, 30, 20, .2);
   color: #87796b;
@@ -1764,13 +1768,14 @@ a {
 
 .lab-signature {
   display: flex;
-  gap: 23px;
+  flex-wrap: wrap;
+  gap: 10px 20px;
   margin-top: 48px;
   padding-top: 17px;
   border-top: 1px solid var(--line);
-  color: #a18e7c;
-  font-size: 7px;
-  letter-spacing: 1.7px;
+  color: #f4dfc4;
+  font-size: 7.5px;
+  letter-spacing: 1.6px;
 }
 
 /* EXPERIENCE — LUMINOUS FROSTED HONEY-LATTE CREAM BAND */
@@ -2744,7 +2749,18 @@ body,
     height: auto;
     min-height: 0;
     max-height: none;
-    padding-bottom: 84px;
+    padding-bottom: 0;
+  }
+
+  .hero-bottom {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    height: auto;
+    margin-top: 24px;
+    padding: 14px 5%;
+    gap: 6px 14px;
+    flex-wrap: wrap;
   }
 
   .hero-layout {
@@ -2850,27 +2866,27 @@ body,
     height: auto;
     min-height: 0;
     max-height: none;
-    padding-bottom: 72px;
+    padding-bottom: 0;
   }
 
   .hero-layout {
-    width: 90%;
-    padding-top: 94px;
-    gap: 24px;
+    width: calc(100% - 28px);
+    padding-top: 86px;
+    gap: 20px;
   }
 
   .hero-eyebrow {
-    font-size: 9.5px;
-    letter-spacing: 1.4px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
     flex-wrap: wrap;
     row-gap: 6px;
   }
 
   .hero-title {
-    margin-top: 18px;
-    font-size: clamp(42px, 11.5vw, 64px);
+    margin-top: 16px;
+    font-size: clamp(38px, 11.2vw, 56px);
     line-height: 1.02;
-    letter-spacing: -1.8px;
+    letter-spacing: -0.02em;
   }
 
   .hero-description,
@@ -2886,28 +2902,30 @@ body,
 
   .hero-buttons {
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: 22px;
   }
 
   .primary-button {
+    max-width: 100%;
     min-height: 48px;
     padding: 0 18px;
     gap: 14px;
     font-size: 10.5px;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
   }
 
   .secondary-button {
     min-height: 44px;
     font-size: 11px;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
   }
 
   .hero-signature {
-    margin-top: 32px;
+    width: 100%;
+    margin-top: 26px;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px 10px;
   }
 
   .hero-signature,
@@ -2915,19 +2933,28 @@ body,
   .story-footer,
   .hero-bottom {
     font-size: 9px;
-    letter-spacing: 1.1px;
+    letter-spacing: 1px;
   }
 
   .hero-bottom {
+    position: relative;
+    bottom: auto;
     height: auto;
-    padding: 14px 5%;
-    gap: 8px;
+    margin-top: 22px;
+    padding: 14px 14px;
+    gap: 6px 12px;
     flex-wrap: wrap;
   }
 
   .hero-visual {
-    height: clamp(320px, 46vh, 410px);
-    min-height: 300px;
+    height: clamp(290px, 44svh, 390px);
+    min-height: 280px;
+    margin-top: 4px;
+  }
+
+  .hero-art {
+    inset: 0 !important;
+    border-radius: 36% 36% 20px 20px !important;
   }
 
   .hero-orbit,
@@ -2938,10 +2965,18 @@ body,
   }
 
   .hero-stamp {
-    width: 94px;
-    height: 94px;
-    right: 3%;
-    bottom: 5%;
+    width: 82px;
+    height: 82px;
+    right: 10px;
+    bottom: 12px;
+  }
+
+  .story-copy {
+    max-width: none;
+  }
+
+  .story-image-frame {
+    min-height: 260px;
   }
 
   .ticker {
@@ -3035,15 +3070,24 @@ body,
 /* Very small phones (<= 400px) */
 @media (max-width: 400px) {
   .brand-logo-3d-header {
-    height: 38px;
+    height: 36px;
   }
 
   .brand-name {
-    font-size: 14.5px;
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 0 !important;
   }
 
   .hero-title {
-    font-size: clamp(36px, 11vw, 48px);
+    font-size: clamp(34px, 10.5vw, 44px);
+  }
+
+  .primary-button {
+    width: 100%;
+    justify-content: center;
   }
 }
 

@@ -404,7 +404,7 @@ export default function CoffeeStage3D({
 
             <StudioLighting
               isPouring={isPouring}
-              hdrUrl={manifest.hdr}
+              hdrUrl={viewport.isMobile ? null : manifest.hdr}
               isMobile={viewport.isMobile}
               isTablet={viewport.isTablet}
             />
@@ -437,7 +437,7 @@ export default function CoffeeStage3D({
               />
             </Physics>
 
-            {manifest.models?.grinder ? (
+            {!viewport.isMobile && manifest.models?.grinder ? (
               <Suspense fallback={<VintageHandGrinder />}>
                 <GlbAsset
                   url={manifest.models.grinder}
@@ -453,7 +453,7 @@ export default function CoffeeStage3D({
               <VintageHandGrinder />
             )}
 
-            {manifest.models?.mug ? (
+            {!viewport.isMobile && manifest.models?.mug ? (
               <Suspense fallback={<SteamingCoffeeMug />}>
                 <group position={[1.56, -1.34, -0.45]}>
                   <GlbAsset
