@@ -1,0 +1,484 @@
+/* =========================================================================
+   CHETREFYL© SLEEK INTERACTIVE SHOWCASE — 60FPS PURE GPU ANIMATIONS
+   1. TypeCycle blurred-character eyebrow reveal
+   2. 6-Node Interactive Roastery Orbital Wheel (side-by-side desktop + mobile pills)
+   3. Scroll-triggered Count-Up Quality Metrics Bento
+========================================================================= */
+
+/* 1. TYPE CYCLE (RAZOR-SHARP SILK UPWARD CHARACTER REVEAL — ZERO BLUR) */
+@keyframes charRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.type-cycle-phrase {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.type-cycle-char {
+  display: inline-block;
+  opacity: 0;
+  animation: charRiseIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--ci) * 24ms);
+}
+
+/* 2. 6-NODE INTERACTIVE ROASTERY ORBITAL WHEEL */
+@keyframes orbitCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orbit-section {
+  position: relative;
+  padding: clamp(76px, 8vw, 118px) 7.5%;
+  background: linear-gradient(180deg, rgba(36, 19, 8, 0.16) 0%, rgba(44, 24, 11, 0.08) 50%, rgba(32, 17, 7, 0.18) 100%);
+  overflow-x: clip;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 660px;
+}
+
+.orbit-layout {
+  margin-top: clamp(42px, 5vw, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.orbit-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-wheel {
+  position: relative;
+  width: min(440px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-ring-outer {
+  inset: 8%;
+  border: 1px dashed rgba(226, 176, 126, 0.24);
+}
+
+.orbit-ring-active-arc {
+  inset: 8%;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(235, 186, 132, 0.72);
+  border-right-color: rgba(207, 149, 98, 0.22);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-ring-inner {
+  inset: 26%;
+  border: 1px solid rgba(242, 224, 202, 0.11);
+  background: radial-gradient(circle, rgba(207, 149, 98, 0.1) 0%, transparent 72%);
+}
+
+.orbit-center-hub {
+  position: relative;
+  z-index: 2;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(circle at 35% 30%, #583820 0%, #342012 80%);
+  border: 1px solid rgba(250, 214, 156, 0.48);
+  box-shadow:
+    0 20px 48px rgba(18, 9, 3, 0.44),
+    0 0 40px -8px rgba(244, 186, 98, 0.44),
+    inset 0 1px 0 rgba(255, 244, 218, 0.24);
+}
+
+.orbit-hub-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(8, 4, 2, 0.5));
+}
+
+.orbit-node {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #cbbba8;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.orbit-node-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, rgba(84, 54, 31, 0.86) 0%, rgba(48, 30, 17, 0.92) 100%);
+  border: 1px solid rgba(250, 214, 156, 0.28);
+  color: #f6cf90;
+  box-shadow: 0 10px 24px rgba(18, 9, 3, 0.36);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.orbit-node-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(46, 29, 17, 0.88);
+  border: 1px solid rgba(250, 214, 156, 0.2);
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+
+.orbit-node:hover .orbit-node-icon {
+  transform: scale(1.1);
+  border-color: rgba(229, 183, 135, 0.6);
+  color: #fff6ea;
+}
+
+.orbit-node.is-active {
+  color: #fffaf3;
+}
+
+.orbit-node.is-active .orbit-node-icon {
+  transform: scale(1.14);
+  background: linear-gradient(135deg, #dfa774 0%, #c08351 100%);
+  border-color: rgba(255, 232, 200, 0.85);
+  color: #1c120b;
+  box-shadow:
+    0 14px 32px rgba(207, 149, 98, 0.4),
+    0 0 28px rgba(229, 183, 135, 0.48);
+}
+
+.orbit-node.is-active .orbit-node-label {
+  color: #f8efe4;
+  border-color: rgba(229, 183, 135, 0.48);
+  background: rgba(34, 24, 17, 0.96);
+}
+
+.orbit-mobile-pills {
+  display: none;
+}
+
+/* Right Detail Card */
+.orbit-detail-card {
+  padding: clamp(26px, 3.6vw, 44px);
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, rgba(44, 25, 13, 0.74) 0%, rgba(28, 16, 8, 0.84) 100%);
+  border: 1px solid rgba(255, 228, 174, 0.32);
+  box-shadow: 0 28px 68px rgba(24, 11, 3, 0.36), inset 0 1px 0 rgba(255, 244, 214, 0.24);
+  animation: orbitCardReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.orbit-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(207, 149, 98, 0.14);
+  border: 1px solid rgba(226, 176, 126, 0.35);
+  color: #e8be90;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.orbit-detail-card h3 {
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.3vw, 42px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: #f7efe5;
+}
+
+.orbit-detail-card > p {
+  margin-top: 16px;
+  color: #bfb09f;
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.orbit-highlights {
+  list-style: none;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.orbit-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #e6dacb;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.orbit-check {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(207, 149, 98, 0.18);
+  border: 1px solid rgba(226, 176, 126, 0.4);
+  color: #eac192;
+}
+
+.orbit-detail-footer {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(242, 224, 202, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.orbit-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.orbit-dots button {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(242, 224, 202, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+}
+
+.orbit-dots button.is-active {
+  width: 24px;
+  background: linear-gradient(90deg, #cf9562, #ebc292);
+}
+
+/* 3. QUALITY METRICS BENTO */
+.metrics-section {
+  padding: 0 7.5% clamp(76px, 7vw, 108px);
+  background: linear-gradient(180deg, rgba(32, 17, 7, 0.18) 0%, rgba(36, 19, 8, 0.14) 100%);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.metric-card {
+  position: relative;
+  padding: 28px 24px 26px;
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, rgba(44, 25, 13, 0.74) 0%, rgba(28, 16, 8, 0.84) 100%);
+  border: 1px solid rgba(255, 228, 174, 0.3);
+  box-shadow: 0 20px 48px rgba(24, 11, 3, 0.32), inset 0 1px 0 rgba(255, 244, 214, 0.22);
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s ease,
+    box-shadow 0.52s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(226, 176, 126, 0.42);
+  box-shadow: 0 26px 56px rgba(8, 4, 2, 0.46), 0 0 34px -14px rgba(214, 156, 102, 0.24);
+}
+
+.metric-index {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: #cf9562;
+  opacity: 0.85;
+}
+
+.metric-value {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.6vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  color: #f8f0e6;
+}
+
+.metric-value em {
+  font-style: normal;
+  color: #e5b787;
+  font-size: 0.62em;
+  margin-left: 2px;
+}
+
+.metric-card h4 {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #efe3d4;
+}
+
+.metric-card p {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #a99886;
+  line-height: 1.55;
+}
+
+/* TABLET & MOBILE RESPONSIVENESS */
+@media (max-width: 1024px) {
+  .orbit-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .orbit-wheel {
+    width: min(390px, 86vw);
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .orbit-section {
+    padding: 64px 5.5%;
+  }
+
+  .metrics-section {
+    padding: 0 5.5% 68px;
+  }
+
+  /* On compact phones, swap orbital diagram for ultra-clean swipeable touch pills */
+  .orbit-wheel {
+    display: none;
+  }
+
+  .orbit-mobile-pills {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 9px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .orbit-mobile-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .orbit-pill-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(242, 224, 202, 0.15);
+    background: rgba(34, 24, 17, 0.85);
+    color: #dfd2c3;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .orbit-pill-btn.is-active {
+    background: linear-gradient(135deg, #dba36f 0%, #c08351 100%);
+    border-color: rgba(248, 212, 168, 0.8);
+    color: #1c120b;
+    box-shadow: 0 8px 20px rgba(207, 149, 98, 0.3);
+  }
+
+  .orbit-detail-card {
+    padding: 24px 20px;
+  }
+
+  .orbit-detail-footer .primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .metric-value {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 390px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-cycle-char,
+  .orbit-detail-card {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

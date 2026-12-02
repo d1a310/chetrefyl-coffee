@@ -1,0 +1,4873 @@
+
+
+.blend-page {
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background: #11100e;
+
+  color: #eee8df;
+
+}
+
+
+
+/* HEADER */
+
+
+
+.blend-page-header {
+
+  position: relative;
+
+  z-index: 10;
+
+  height: 86px;
+
+  padding: 0 7.5%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-bottom: 1px solid rgba(235, 225, 211, .13);
+
+  background: rgba(17, 15, 13, .96);
+
+}
+
+
+
+.blend-page-brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+}
+
+
+
+.blend-page-brand > span {
+
+  width: 40px;
+
+  height: 40px;
+
+  display: grid;
+
+  place-items: center;
+
+  color: #c39169;
+
+  border: 1px solid rgba(195, 145, 105, .6);
+
+  border-radius: 50%;
+
+}
+
+
+
+.blend-page-brand strong {
+
+  color: #eee8df;
+
+  font-size: 15px;
+
+  letter-spacing: 2px;
+
+}
+
+
+
+.blend-page-brand strong span {
+
+  color: #bd8961;
+
+}
+
+
+
+.blend-page-center {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 6px;
+
+}
+
+
+
+.blend-page-center span {
+
+  color: #bd8961;
+
+  font-size: 7px;
+
+  letter-spacing: 2px;
+
+}
+
+
+
+.blend-page-center strong {
+
+  color: #d7ccbe;
+
+  font-size: 8px;
+
+  font-weight: 500;
+
+  letter-spacing: 1.2px;
+
+}
+
+
+
+.blend-back-link {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #c8b7a5;
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+
+  transition: color .3s;
+
+}
+
+
+
+.blend-back-link:hover {
+
+  color: white;
+
+}
+
+
+
+/* INTRO */
+
+
+
+.blend-intro {
+
+  width: 85%;
+
+  max-width: 1450px;
+
+  min-height: 300px;
+
+  margin: 0 auto;
+
+  padding: 72px 0 55px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-end;
+
+  gap: 45px;
+
+}
+
+
+
+.blend-intro-main {
+
+  max-width: 750px;
+
+}
+
+
+
+.blend-eyebrow {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  color: #c89a72;
+
+  font-size: 8px;
+
+  letter-spacing: 2.3px;
+
+}
+
+
+
+.blend-intro h1 {
+
+  margin-top: 24px;
+
+  color: #f0e9df;
+
+  font-family: var(--serif);
+
+  font-size: clamp(67px, 7.2vw, 100px);
+
+  font-weight: 400;
+
+  line-height: .98;
+
+  letter-spacing: -4px;
+
+}
+
+
+
+.blend-intro h1 em {
+
+  color: #bd8961;
+
+}
+
+
+
+.blend-intro-main p {
+
+  max-width: 530px;
+
+  margin-top: 23px;
+
+  color: #a99c8e;
+
+  font-size: 11px;
+
+  line-height: 2.1;
+
+}
+
+
+
+.blend-intro-side {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding-bottom: 12px;
+
+  color: #a28b75;
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+
+}
+
+
+
+.blend-intro-side > span:nth-of-type(odd) {
+
+  color: #d0a17a;
+
+  font-family: var(--serif);
+
+  font-size: 14px;
+
+}
+
+
+
+.blend-intro-side i {
+
+  width: 14px;
+
+  height: 1px;
+
+  background: rgba(194, 145, 105, .5);
+
+}
+
+
+
+/* INSTRUCTIONS */
+
+
+
+.blend-instruction {
+
+  width: 85%;
+
+  max-width: 1450px;
+
+  min-height: 60px;
+
+  margin: 0 auto 25px;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid rgba(235, 225, 211, .13);
+
+  border-bottom: 1px solid rgba(235, 225, 211, .13);
+
+}
+
+
+
+.blend-instruction > div {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color: #a69a8c;
+
+  font-size: 7px;
+
+  letter-spacing: 1.3px;
+
+}
+
+
+
+.instruction-number {
+
+  color: #c18e67;
+
+  font-family: var(--serif);
+
+  font-size: 15px;
+
+}
+
+
+
+/* WORKSPACE */
+
+
+
+.blend-workspace {
+
+  width: 85%;
+
+  max-width: 1450px;
+
+  margin: 0 auto;
+
+  padding-bottom: 65px;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+
+  align-items: start;
+
+  gap: 22px;
+
+}
+
+
+
+/* PREMIUM GRAY STUDIO */
+
+
+
+.blend-stage {
+
+  position: sticky;
+
+  top: 25px;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #777e81;
+
+  background: #a2a7a9;
+
+  box-shadow:
+
+    0 30px 90px rgba(0, 0, 0, .24),
+
+    inset 0 0 0 1px rgba(255, 255, 255, .15);
+
+}
+
+
+
+.blend-stage-header {
+
+  min-height: 78px;
+
+  padding: 18px 22px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 12px;
+
+  border-bottom: 1px solid rgba(40, 46, 48, .15);
+
+  background: linear-gradient(110deg, #c3c7c8, #aeb3b5);
+
+}
+
+
+
+.blend-stage-header > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+}
+
+
+
+.blend-stage-header > div > span {
+
+  color: #565f62;
+
+  font-size: 7px;
+
+  letter-spacing: 2px;
+
+}
+
+
+
+.blend-stage-header h2 {
+
+  color: #282e30;
+
+  font-family: var(--serif);
+
+  font-size: 18px;
+
+  font-weight: 400;
+
+}
+
+
+
+.stage-live {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #4b5558;
+
+  font-size: 7px;
+
+  letter-spacing: 1.2px;
+
+  white-space: nowrap;
+
+}
+
+
+
+.stage-live i {
+
+  width: 6px;
+
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #607e68;
+
+  box-shadow: 0 0 9px rgba(75, 131, 88, .7);
+
+  animation: stagePulse 2s infinite;
+
+}
+
+
+
+.blend-canvas-wrap {
+
+  position: relative;
+
+  width: 100%;
+
+  height: 540px;
+
+  overflow: hidden;
+
+  background:
+
+    radial-gradient(
+
+      ellipse at 48% 37%,
+
+      #c5c9ca 0%,
+
+      #a5abad 37%,
+
+      #878e91 70%,
+
+      #727a7d 100%
+
+    );
+
+}
+
+
+
+.blend-canvas-wrap canvas {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  outline: none;
+
+  touch-action: pan-y;
+
+}
+
+
+
+.stage-empty {
+
+  position: absolute;
+
+  z-index: 2;
+
+  top: 55%;
+
+  left: 50%;
+
+  width: 80%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+
+}
+
+
+
+.stage-empty > span {
+
+  color: #484f52;
+
+  font-size: 7px;
+
+  font-weight: 600;
+
+  letter-spacing: 2px;
+
+}
+
+
+
+.stage-empty strong {
+
+  color: #292f31;
+
+  font-family: var(--serif);
+
+  font-size: clamp(26px, 3vw, 39px);
+
+  font-weight: 400;
+
+}
+
+
+
+.stage-empty p {
+
+  color: #42494b;
+
+  font-size: 9px;
+
+  line-height: 1.8;
+
+}
+
+
+
+.pour-status {
+
+  position: absolute;
+
+  z-index: 3;
+
+  top: 18px;
+
+  left: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 13px;
+
+  border: 1px solid rgba(48, 55, 57, .25);
+
+  background: rgba(224, 227, 227, .79);
+
+  color: #485255;
+
+  font-size: 7px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+
+  white-space: nowrap;
+
+  opacity: .85;
+
+  transform: translateX(-50%);
+
+  transition: opacity .3s, border-color .3s;
+
+  pointer-events: none;
+
+}
+
+
+
+.pour-status > span {
+
+  width: 5px;
+
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #78877d;
+
+}
+
+
+
+.pour-status.pouring-active {
+
+  border-color: rgba(112, 91, 71, .5);
+
+  color: #3c3027;
+
+  opacity: 1;
+
+}
+
+
+
+.pour-status.pouring-active > span {
+
+  background: #986a45;
+
+  box-shadow: 0 0 10px rgba(152, 106, 69, .6);
+
+  animation: stagePulse .5s infinite;
+
+}
+
+
+
+.stage-corner {
+
+  position: absolute;
+
+  z-index: 2;
+
+  bottom: 17px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #3f494c;
+
+  font-size: 7px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+
+  pointer-events: none;
+
+}
+
+
+
+.stage-corner-left {
+
+  left: 20px;
+
+}
+
+
+
+.stage-corner-left > span:first-child {
+
+  color: #735238;
+
+  font-family: var(--serif);
+
+  font-size: 15px;
+
+}
+
+
+
+.stage-corner-left i {
+
+  width: 20px;
+
+  height: 1px;
+
+  background: #687276;
+
+}
+
+
+
+.stage-corner-right {
+
+  right: 20px;
+
+  color: #414b4e;
+
+}
+
+
+
+.blend-stage-footer {
+
+  min-height: 86px;
+
+  padding: 18px 22px;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+
+  border-top: 1px solid rgba(40, 46, 48, .15);
+
+  background: linear-gradient(110deg, #b2b8ba, #a1a8aa);
+
+}
+
+
+
+.blend-stage-footer > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+}
+
+
+
+.blend-stage-footer > div:not(:last-child) {
+
+  border-right: 1px solid rgba(40, 46, 48, .15);
+
+}
+
+
+
+.blend-stage-footer span {
+
+  color: #525c5f;
+
+  font-size: 7px;
+
+  letter-spacing: 1.1px;
+
+}
+
+
+
+.blend-stage-footer strong {
+
+  color: #252d30;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: .4px;
+
+}
+
+
+
+.blend-stage-footer strong small {
+
+  color: #6a6158;
+
+  font-size: 8px;
+
+  font-weight: 400;
+
+}
+
+
+
+.blend-stage-hint {
+
+  padding: 11px 18px;
+
+  border-top: 1px solid rgba(40, 46, 48, .13);
+
+  background: #a3aaac;
+
+  color: #4d575a;
+
+  font-size: 7px;
+
+  letter-spacing: .5px;
+
+  text-align: center;
+
+}
+
+
+
+/* CONTROL PANEL */
+
+
+
+.blend-control {
+
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #eae3d9;
+
+  color: #201b16;
+
+  border: 1px solid rgba(222, 206, 188, .4);
+
+}
+
+
+
+.blend-control-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding-bottom: 19px;
+
+  border-bottom: 1px solid rgba(45, 34, 24, .18);
+
+  color: #986d4d;
+
+}
+
+
+
+.blend-control-header > span {
+
+  font-size: 8px;
+
+  letter-spacing: 1.7px;
+
+}
+
+
+
+/* MODE */
+
+
+
+.blend-mode-section {
+
+  padding: 21px 0 23px;
+
+}
+
+
+
+.blend-mode-section > label,
+
+.blend-name-section > label {
+
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #65594e;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+}
+
+
+
+.blend-mode-switch {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  padding: 4px;
+
+  gap: 4px;
+
+  background: #dcd3c7;
+
+}
+
+
+
+.blend-mode-switch button {
+
+  min-height: 43px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 8px;
+
+  border: 1px solid transparent;
+
+  background: transparent;
+
+  color: #72675b;
+
+  font-size: 9px;
+
+  cursor: pointer;
+
+  transition: .3s ease;
+
+}
+
+
+
+.blend-mode-switch button.active {
+
+  color: #f3e9dd;
+
+  background: #272019;
+
+  border-color: #403126;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
+
+}
+
+
+
+.blend-mode-switch button:not(.active):hover {
+
+  color: #271a12;
+
+  background: rgba(255, 255, 255, .4);
+
+}
+
+
+
+/* PRODUCT HEADING */
+
+
+
+.blend-products-heading {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-end;
+
+  gap: 10px;
+
+  margin-bottom: 17px;
+
+}
+
+
+
+.blend-products-heading > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+}
+
+
+
+.blend-products-heading > div > span,
+
+.blend-products-heading > span {
+
+  color: #9a7354;
+
+  font-size: 7px;
+
+  letter-spacing: 1.4px;
+
+}
+
+
+
+.blend-products-heading h3 {
+
+  color: #261e17;
+
+  font-family: var(--serif);
+
+  font-size: 21px;
+
+  font-weight: 400;
+
+}
+
+
+
+/* PRODUCTS */
+
+
+
+.blend-product-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+}
+
+
+
+.blend-product-card {
+
+  position: relative;
+
+  min-width: 0;
+
+  padding: 14px 12px 12px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  border: 1px solid rgba(65, 48, 34, .1);
+
+  background: rgba(255, 255, 255, .36);
+
+  transition: background .3s, border-color .3s, transform .3s;
+
+}
+
+
+
+.blend-product-card:hover {
+
+  background: rgba(255, 255, 255, .67);
+
+  transform: translateY(-2px);
+
+}
+
+
+
+.blend-product-card.is-selected {
+
+  border-color: rgba(151, 104, 68, .65);
+
+  background: rgba(255, 255, 255, .68);
+
+}
+
+
+
+.product-swatch {
+
+  width: 39px;
+
+  height: 39px;
+
+  display: grid;
+
+  place-items: center;
+
+  margin-bottom: 12px;
+
+  border-radius: 50%;
+
+  color: rgba(255, 241, 225, .85);
+
+  background:
+
+    radial-gradient(circle at 35% 27%, rgba(255, 255, 255, .4), transparent 38%),
+
+    var(--bean-color);
+
+  box-shadow:
+
+    inset 0 0 0 1px rgba(55, 30, 15, .15),
+
+    0 4px 10px rgba(40, 24, 13, .12);
+
+}
+
+
+
+.product-origin {
+
+  display: block;
+
+  color: #94765e;
+
+  font-size: 7px;
+
+  line-height: 1.5;
+
+  letter-spacing: .5px;
+
+}
+
+
+
+.blend-product-card h4 {
+
+  margin-top: 5px;
+
+  color: #292016;
+
+  font-family: var(--serif);
+
+  font-size: 15px;
+
+  font-weight: 500;
+
+  line-height: 1.35;
+
+}
+
+
+
+.blend-product-card p {
+
+  min-height: 25px;
+
+  margin-top: 5px;
+
+  color: #827568;
+
+  font-size: 8px;
+
+}
+
+
+
+.product-price {
+
+  margin-top: 7px;
+
+  color: #493426;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+}
+
+
+
+.product-price small {
+
+  color: #908175;
+
+  font-size: 7px;
+
+  font-weight: 400;
+
+}
+
+
+
+.product-add-button {
+
+  width: 100%;
+
+  min-height: 34px;
+
+  margin-top: 12px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 5px;
+
+  border: 1px solid rgba(91, 67, 48, .3);
+
+  background: transparent;
+
+  color: #63442e;
+
+  font-size: 8px;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+
+
+.product-add-button:hover:not(:disabled) {
+
+  color: #f2e8de;
+
+  background: #39291e;
+
+  border-color: #39291e;
+
+}
+
+
+
+.product-add-button:disabled {
+
+  opacity: .5;
+
+  cursor: wait;
+
+}
+
+
+
+/* BLEND COMPOSITION */
+
+
+
+.blend-selected-section {
+
+  margin-top: 26px;
+
+  padding-top: 21px;
+
+  border-top: 1px solid rgba(45, 34, 24, .17);
+
+}
+
+
+
+.blend-empty-list {
+
+  min-height: 92px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 6px;
+
+  background: rgba(255, 255, 255, .34);
+
+  color: #8a6b50;
+
+}
+
+
+
+.blend-empty-list span {
+
+  color: #524337;
+
+  font-size: 9px;
+
+  font-weight: 500;
+
+}
+
+
+
+.blend-empty-list small {
+
+  color: #948779;
+
+  font-size: 8px;
+
+}
+
+
+
+.selected-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+
+
+.selected-item {
+
+  min-height: 63px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  border-bottom: 1px solid rgba(45, 34, 24, .12);
+
+}
+
+
+
+.selected-color {
+
+  width: 9px;
+
+  height: 30px;
+
+  flex: 0 0 auto;
+
+  border-radius: 5px;
+
+}
+
+
+
+.selected-info {
+
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+}
+
+
+
+.selected-info strong {
+
+  overflow: hidden;
+
+  color: #33271e;
+
+  font-family: var(--serif);
+
+  font-size: 12px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+}
+
+
+
+.selected-info span {
+
+  overflow: hidden;
+
+  color: #958577;
+
+  font-size: 7px;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+}
+
+
+
+.gram-control {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+}
+
+
+
+.gram-control button {
+
+  width: 25px;
+
+  height: 25px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 1px solid rgba(84, 64, 47, .23);
+
+  background: transparent;
+
+  color: #604631;
+
+  cursor: pointer;
+
+  transition: .25s;
+
+}
+
+
+
+.gram-control button:hover:not(:disabled) {
+
+  color: white;
+
+  background: #513723;
+
+}
+
+
+
+.gram-control button:disabled,
+
+.remove-selected:disabled {
+
+  cursor: not-allowed;
+
+  opacity: .35;
+
+}
+
+
+
+.gram-control strong {
+
+  min-width: 35px;
+
+  text-align: center;
+
+  color: #493529;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+}
+
+
+
+.remove-selected {
+
+  width: 23px;
+
+  height: 25px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #9e8473;
+
+  cursor: pointer;
+
+  transition: color .2s;
+
+}
+
+
+
+.remove-selected:hover:not(:disabled) {
+
+  color: #a33e2c;
+
+}
+
+
+
+/* GRIND PROFILE */
+
+
+
+.grind-section {
+
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(45, 34, 24, .17);
+
+}
+
+
+
+.grind-options {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+}
+
+
+
+.grind-options button {
+
+  min-height: 32px;
+
+  padding: 0 10px;
+
+  border: 1px solid rgba(72, 53, 37, .21);
+
+  background: transparent;
+
+  color: #695747;
+
+  font-size: 8px;
+
+  cursor: pointer;
+
+  transition: .25s;
+
+}
+
+
+
+.grind-options button.active {
+
+  color: #f3e9de;
+
+  background: #31241b;
+
+  border-color: #31241b;
+
+}
+
+
+
+/* BLEND NAME */
+
+
+
+.blend-name-section {
+
+  margin-top: 23px;
+
+}
+
+
+
+.blend-name-section input {
+
+  width: 100%;
+
+  height: 42px;
+
+  padding: 0 13px;
+
+  outline: none;
+
+  border: 1px solid rgba(74, 53, 37, .22);
+
+  border-radius: 0;
+
+  background: rgba(255, 255, 255, .42);
+
+  color: #2a2119;
+
+  font-family: var(--serif);
+
+  font-size: 13px;
+
+  transition: border-color .3s, background .3s;
+
+}
+
+
+
+.blend-name-section input:focus {
+
+  border-color: #986a48;
+
+  background: rgba(255, 255, 255, .7);
+
+}
+
+
+
+.blend-name-section input::placeholder {
+
+  color: #a39485;
+
+}
+
+
+
+/* PRICE SUMMARY */
+
+
+
+.blend-summary {
+
+  margin-top: 23px;
+
+  padding: 18px;
+
+  background: #211a14;
+
+  color: #eee8df;
+
+}
+
+
+
+.summary-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid rgba(238, 225, 207, .15);
+
+  color: #b99a7d;
+
+  font-size: 7px;
+
+  letter-spacing: 1.3px;
+
+}
+
+
+
+.summary-price-row {
+
+  padding: 17px 0;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 12px;
+
+}
+
+
+
+.summary-price-row > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+}
+
+
+
+.summary-price-row small {
+
+  color: #a99a8d;
+
+  font-size: 8px;
+
+}
+
+
+
+.summary-price-row strong {
+
+  color: #f0e8df;
+
+  font-family: var(--serif);
+
+  font-size: 26px;
+
+  font-weight: 400;
+
+}
+
+
+
+.blend-cart-button {
+
+  min-height: 43px;
+
+  padding: 0 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 0;
+
+  background: #bd8961;
+
+  color: #20150e;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background .3s, transform .3s;
+
+}
+
+
+
+.blend-cart-button:hover:not(:disabled) {
+
+  background: #d8aa82;
+
+  transform: translateY(-2px);
+
+}
+
+
+
+.blend-cart-button:disabled {
+
+  cursor: not-allowed;
+
+  opacity: .42;
+
+}
+
+
+
+.blend-summary > p {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 7px;
+
+  color: #a89683;
+
+  font-size: 7px;
+
+  line-height: 1.6;
+
+}
+
+
+
+.blend-summary > p svg {
+
+  flex: 0 0 auto;
+
+  color: #c1936c;
+
+}
+
+
+
+/* FOOTER */
+
+
+
+.blend-page-footer {
+
+  width: 85%;
+
+  max-width: 1450px;
+
+  min-height: 65px;
+
+  margin: 0 auto;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 15px;
+
+  border-top: 1px solid rgba(237, 224, 207, .13);
+
+  color: #938575;
+
+  font-size: 7px;
+
+  letter-spacing: 1.5px;
+
+}
+
+
+
+.blend-page-footer a {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #c99b76;
+
+  transition: gap .3s;
+
+}
+
+
+
+.blend-page-footer a:hover {
+
+  gap: 14px;
+
+}
+
+
+
+/* TOAST */
+
+
+
+.blend-toast {
+
+  position: fixed;
+
+  z-index: 150;
+
+  right: 25px;
+
+  bottom: 25px;
+
+  max-width: min(390px, calc(100% - 40px));
+
+  min-height: 56px;
+
+  padding: 13px 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  border: 1px solid rgba(225, 192, 160, .2);
+
+  background: #252019;
+
+  color: #f1e7dc;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .35);
+
+  font-size: 10px;
+
+  animation: toastEnter .35s ease-out;
+
+}
+
+
+
+.blend-toast > svg {
+
+  flex: 0 0 auto;
+
+  color: #c29b75;
+
+}
+
+
+
+.blend-toast button {
+
+  width: 25px;
+
+  height: 25px;
+
+  margin-left: 6px;
+
+  display: grid;
+
+  place-items: center;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #b7a694;
+
+  cursor: pointer;
+
+}
+
+
+
+/* ANIMATIONS */
+
+
+
+@keyframes stagePulse {
+
+  0%, 100% {
+
+    opacity: 1;
+
+    box-shadow: 0 0 9px rgba(168, 166, 109, .6);
+
+  }
+
+  50% {
+
+    opacity: .4;
+
+    box-shadow: 0 0 2px rgba(168, 166, 109, .2);
+
+  }
+
+}
+
+
+
+@keyframes toastEnter {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+
+/* TABLET */
+
+
+
+@media (max-width: 1100px) {
+
+  .blend-intro,
+
+  .blend-instruction,
+
+  .blend-workspace,
+
+  .blend-page-footer {
+
+    width: 91%;
+
+  }
+
+
+
+  .blend-control {
+
+    padding: 18px;
+
+  }
+
+
+
+  .blend-canvas-wrap {
+
+    height: 490px;
+
+  }
+
+
+
+  .blend-products-heading h3 {
+
+    font-size: 19px;
+
+  }
+
+}
+
+
+
+/* MOBILE */
+
+
+
+@media (max-width: 760px) {
+
+  .blend-page-header {
+
+    height: 72px;
+
+    padding: 0 6%;
+
+  }
+
+
+
+  .blend-page-brand > span {
+
+    width: 35px;
+
+    height: 35px;
+
+  }
+
+
+
+  .blend-page-brand strong {
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+  }
+
+
+
+  .blend-page-center {
+
+    display: none;
+
+  }
+
+
+
+  .blend-back-link {
+
+    gap: 4px;
+
+    font-size: 7px;
+
+  }
+
+
+
+  .blend-intro {
+
+    width: 88%;
+
+    min-height: unset;
+
+    padding: 65px 0 38px;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 24px;
+
+  }
+
+
+
+  .blend-intro h1 {
+
+    margin-top: 20px;
+
+    font-size: clamp(61px, 12vw, 81px);
+
+    letter-spacing: -3px;
+
+  }
+
+
+
+  .blend-intro-main p {
+
+    font-size: 10px;
+
+  }
+
+
+
+  .blend-intro-side {
+
+    padding: 0;
+
+    gap: 7px;
+
+  }
+
+
+
+  .blend-intro-side i {
+
+    width: 10px;
+
+  }
+
+
+
+  .blend-instruction {
+
+    width: 88%;
+
+    min-height: 55px;
+
+    margin-bottom: 20px;
+
+    gap: 7px;
+
+  }
+
+
+
+  .blend-instruction > div {
+
+    gap: 5px;
+
+    font-size: 5px;
+
+    letter-spacing: .5px;
+
+  }
+
+
+
+  .instruction-number {
+
+    font-size: 12px;
+
+  }
+
+
+
+  .blend-workspace {
+
+    width: 88%;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    padding-bottom: 43px;
+
+  }
+
+
+
+  .blend-stage {
+
+    position: relative;
+
+    top: auto;
+
+  }
+
+
+
+  .blend-stage-header {
+
+    min-height: 70px;
+
+    padding: 15px;
+
+  }
+
+
+
+  .blend-stage-header h2 {
+
+    font-size: 16px;
+
+  }
+
+
+
+  .blend-canvas-wrap {
+
+    height: 390px;
+
+  }
+
+
+
+  .blend-stage-footer {
+
+    min-height: 76px;
+
+    padding: 14px 12px;
+
+    gap: 7px;
+
+  }
+
+
+
+  .blend-stage-footer span {
+
+    font-size: 6px;
+
+    letter-spacing: .6px;
+
+  }
+
+
+
+  .blend-stage-footer strong {
+
+    font-size: 12px;
+
+  }
+
+
+
+  .blend-stage-hint {
+
+    line-height: 1.8;
+
+    padding: 10px;
+
+  }
+
+
+
+  .blend-control {
+
+    padding: 18px;
+
+  }
+
+
+
+  .blend-product-grid {
+
+    gap: 9px;
+
+  }
+
+
+
+  .blend-product-card {
+
+    padding: 12px 10px 10px;
+
+  }
+
+
+
+  .blend-product-card h4 {
+
+    font-size: 14px;
+
+  }
+
+
+
+  .product-add-button {
+
+    font-size: 7px;
+
+  }
+
+
+
+  .summary-price-row strong {
+
+    font-size: 24px;
+
+  }
+
+
+
+  .blend-cart-button {
+
+    padding: 0 10px;
+
+    gap: 6px;
+
+    font-size: 8px;
+
+  }
+
+
+
+  .blend-page-footer {
+
+    width: 88%;
+
+    font-size: 6px;
+
+    letter-spacing: .8px;
+
+  }
+
+}
+
+
+
+/* SMALL PHONES */
+
+
+
+@media (max-width: 390px) {
+
+  .blend-canvas-wrap {
+
+    height: 345px;
+
+  }
+
+
+
+  .blend-control {
+
+    padding: 14px;
+
+  }
+
+
+
+  .blend-product-grid {
+
+    gap: 7px;
+
+  }
+
+
+
+  .blend-product-card {
+
+    padding: 10px 8px 8px;
+
+  }
+
+
+
+  .blend-product-card h4 {
+
+    font-size: 12px;
+
+  }
+
+
+
+  .product-origin {
+
+    font-size: 6px;
+
+  }
+
+
+
+  .selected-info strong {
+
+    font-size: 10px;
+
+  }
+
+
+
+  .gram-control {
+
+    gap: 4px;
+
+  }
+
+
+
+  .gram-control button {
+
+    width: 22px;
+
+    height: 22px;
+
+  }
+
+
+
+  .blend-cart-button {
+
+    gap: 5px;
+
+    padding: 0 8px;
+
+    font-size: 7px;
+
+  }
+
+}
+
+
+
+/* ACCESSIBILITY */
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .blend-page *,
+
+  .blend-page *::before,
+
+  .blend-page *::after {
+
+    animation-duration: .01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: .01ms !important;
+
+  }
+
+}
+
+
+/* =====================================================
+   WARM COFFEE STILL-LIFE STAGE
+===================================================== */
+
+.blend-stage {
+  border: 1px solid rgba(185, 133, 82, .55);
+  background: #24160f;
+  box-shadow: 0 28px 85px rgba(0, 0, 0, .42), inset 0 0 0 1px rgba(255, 232, 204, .08);
+}
+
+.blend-stage-header {
+  border-bottom: 1px solid rgba(190, 145, 94, .22);
+  background: linear-gradient(110deg, #2b1a11, #3b2417 55%, #24150e);
+}
+
+.blend-stage-header > div > span {
+  color: #c49a70;
+}
+
+.blend-stage-header h2 {
+  color: #f0e3d4;
+}
+
+.stage-live {
+  color: #cbb39a;
+}
+
+.stage-live i {
+  background: #9b8c50;
+  box-shadow: 0 0 9px rgba(184, 149, 78, .65);
+}
+
+.blend-canvas-wrap {
+  background:
+    radial-gradient(ellipse at 60% 34%, rgba(127, 71, 37, .5), transparent 47%),
+    linear-gradient(145deg, #170d09 0%, #392216 58%, #120b08 100%);
+}
+
+.stage-empty > span {
+  color: #c69a70;
+}
+
+.stage-empty strong {
+  color: #f2e6d9;
+}
+
+.stage-empty p {
+  color: #d0b9a1;
+}
+
+.pour-status {
+  border-color: rgba(207, 159, 105, .4);
+  background: rgba(34, 21, 14, .82);
+  color: #ecd8c3;
+}
+
+.pour-status > span {
+  background: #b78c54;
+}
+
+.pour-status.pouring-active {
+  border-color: rgba(222, 171, 112, .7);
+  color: #fff0df;
+}
+
+.pour-status.pouring-active > span {
+  background: #e0a65d;
+  box-shadow: 0 0 10px rgba(224, 166, 93, .65);
+}
+
+.stage-corner,
+.stage-corner-right {
+  color: #dec6ac;
+}
+
+.stage-corner-left > span:first-child {
+  color: #e0b27e;
+}
+
+.stage-corner-left i {
+  background: #aa815b;
+}
+
+.blend-stage-footer {
+  border-top: 1px solid rgba(190, 145, 94, .2);
+  background: linear-gradient(110deg, #332015, #28180f);
+}
+
+.blend-stage-footer > div:not(:last-child) {
+  border-right-color: rgba(229, 192, 153, .16);
+}
+
+.blend-stage-footer span {
+  color: #c5a88a;
+}
+
+.blend-stage-footer strong {
+  color: #f0e3d5;
+}
+
+.blend-stage-footer strong small {
+  color: #c29a75;
+}
+
+.blend-stage-hint {
+  border-top: 1px solid rgba(190, 145, 94, .18);
+  background: #21140d;
+  color: #c4a88e;
+}
+
+/* =====================================================
+   HIGH DETAIL GLB STUDIO VIEWPORT
+===================================================== */
+.blend-canvas-wrap {
+  height: 600px;
+  background:
+    radial-gradient(ellipse at 72% 34%, rgba(148, 75, 36, .28), transparent 42%),
+    linear-gradient(145deg, #170d09 0%, #321d12 58%, #120a07 100%);
+}
+
+.blend-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: pan-y;
+}
+
+@media (max-width: 1100px) {
+  .blend-canvas-wrap {
+    height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .blend-canvas-wrap {
+    height: 430px;
+  }
+}
+
+@media (max-width: 390px) {
+  .blend-canvas-wrap {
+    height: 380px;
+  }
+}
+
+/* =====================================================
+   PREMIUM STUDIO REFINEMENT — RESPONSIVE EDITORIAL LAYOUT
+===================================================== */
+.blend-intro,
+.blend-workspace {
+  width: min(100% - 56px, 1680px);
+  max-width: 1680px;
+}
+
+.blend-workspace {
+  grid-template-columns: minmax(0, 1.62fr) minmax(420px, .88fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.blend-workspace > *,
+.blend-stage,
+.blend-control {
+  min-width: 0;
+  width: 100%;
+}
+
+.blend-stage {
+  position: sticky;
+  top: 20px;
+  border: 1px solid rgba(202, 157, 111, .42);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b100b;
+  box-shadow:
+    0 32px 100px rgba(0, 0, 0, .48),
+    0 1px 0 rgba(255, 235, 213, .08) inset;
+}
+
+.blend-stage-header {
+  min-height: 88px;
+  padding: 21px 28px;
+  background: linear-gradient(110deg, #24150e 0%, #352014 58%, #21130d 100%);
+}
+
+.blend-stage-header > div > span {
+  font-size: 8px;
+  letter-spacing: 2.1px;
+}
+
+.blend-stage-header h2 {
+  font-size: clamp(20px, 1.8vw, 27px);
+  letter-spacing: -.35px;
+}
+
+.blend-canvas-wrap {
+  height: clamp(590px, 68vh, 760px);
+  min-height: 560px;
+  background:
+    radial-gradient(ellipse at 54% 36%, rgba(134, 72, 39, .22), transparent 48%),
+    linear-gradient(145deg, #120a07 0%, #2b1a12 55%, #100906 100%);
+}
+
+.blend-canvas-wrap canvas {
+  touch-action: pan-y;
+}
+
+.blend-control {
+  border: 1px solid rgba(178, 145, 113, .25);
+  border-radius: 12px;
+  padding: clamp(22px, 2.2vw, 34px);
+  background: linear-gradient(155deg, #f3ece2 0%, #e9dfd2 100%);
+  color: #35241a;
+  box-shadow: 0 28px 85px rgba(0, 0, 0, .26);
+}
+
+.blend-control-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(95, 65, 43, .18);
+}
+
+.blend-stage-footer {
+  padding: 20px 28px;
+}
+
+.blend-stage-footer > div {
+  min-width: 0;
+}
+
+.blend-stage-hint {
+  padding: 12px 28px;
+  font-size: 10px;
+}
+
+@media (max-width: 1280px) {
+  .blend-intro,
+  .blend-workspace {
+    width: min(100% - 40px, 1100px);
+  }
+
+  .blend-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blend-stage {
+    position: relative;
+    top: auto;
+  }
+
+  .blend-canvas-wrap {
+    height: min(70vh, 700px);
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .blend-intro,
+  .blend-workspace {
+    width: calc(100% - 28px);
+  }
+
+  .blend-canvas-wrap {
+    height: 470px;
+    min-height: 420px;
+  }
+
+  .blend-stage-header {
+    min-height: 76px;
+    padding: 17px 18px;
+  }
+
+  .blend-stage-footer {
+    padding: 16px 18px;
+  }
+
+  .blend-stage-hint {
+    padding: 11px 18px;
+  }
+
+  .blend-control {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .blend-canvas-wrap {
+    height: 390px;
+    min-height: 390px;
+  }
+}
+
+/* =====================================================
+   COFFEE LAB — FINAL EDITORIAL STUDIO PASS
+===================================================== */
+.blend-page {
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(116, 65, 34, .18), transparent 48%),
+    #0b0705;
+}
+
+.blend-page-header {
+  background: rgba(13, 8, 6, .96);
+  border-bottom-color: rgba(202, 157, 111, .16);
+}
+
+.blend-intro {
+  min-height: 250px;
+  padding-top: 62px;
+  padding-bottom: 48px;
+}
+
+.blend-intro h1 {
+  font-size: clamp(64px, 6.4vw, 92px);
+  letter-spacing: -3.4px;
+}
+
+.blend-workspace {
+  width: min(100% - 72px, 1760px);
+  grid-template-columns: minmax(0, 1.68fr) minmax(410px, .82fr);
+  gap: 22px;
+  align-items: start;
+  padding-bottom: 82px;
+}
+
+.blend-stage {
+  border: 1px solid rgba(195, 145, 105, .38);
+  border-radius: 14px;
+  background: #170d08;
+  box-shadow:
+    0 38px 110px rgba(0, 0, 0, .52),
+    0 1px 0 rgba(255, 239, 218, .08) inset;
+}
+
+.blend-stage-header {
+  min-height: 92px;
+  padding: 22px 30px;
+  background: linear-gradient(110deg, #21130c 0%, #332015 54%, #1b100a 100%);
+}
+
+.blend-stage-header h2 {
+  font-size: clamp(22px, 1.8vw, 28px);
+  letter-spacing: -.45px;
+}
+
+.blend-canvas-wrap {
+  height: clamp(620px, 72vh, 790px);
+  min-height: 590px;
+  background:
+    radial-gradient(ellipse at 52% 28%, rgba(122, 65, 34, .2), transparent 46%),
+    linear-gradient(145deg, #120a07 0%, #21130c 58%, #0d0806 100%);
+}
+
+.blend-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.blend-control {
+  position: sticky;
+  top: 22px;
+  border: 1px solid rgba(178, 145, 113, .30);
+  border-radius: 14px;
+  padding: clamp(22px, 2vw, 32px);
+  background:
+    linear-gradient(155deg, rgba(248, 242, 233, .98), rgba(232, 220, 205, .98));
+  color: #35241a;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .32);
+}
+
+.blend-control-header {
+  padding-bottom: 19px;
+  border-bottom-color: rgba(95, 65, 43, .17);
+}
+
+.blend-product-card {
+  border-radius: 8px;
+  background: rgba(255, 253, 249, .76);
+  border-color: rgba(111, 77, 52, .20);
+  box-shadow: 0 5px 18px rgba(61, 37, 21, .035);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.blend-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(61, 37, 21, .10);
+}
+
+.blend-product-card.is-selected {
+  border-color: rgba(157, 104, 65, .58);
+  box-shadow: 0 0 0 1px rgba(157, 104, 65, .10), 0 12px 26px rgba(61, 37, 21, .08);
+}
+
+.blend-stage-footer {
+  padding: 21px 30px;
+  background: linear-gradient(110deg, #25160f, #1b100a);
+}
+
+.blend-stage-hint {
+  padding: 12px 30px;
+  background: #160c07;
+  color: #bca287;
+  font-size: 10px;
+  letter-spacing: .1px;
+}
+
+.pour-status {
+  top: 22px;
+  left: 22px;
+  border-radius: 999px;
+  padding: 10px 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+}
+
+.stage-corner {
+  bottom: 22px;
+}
+
+@media (max-width: 1320px) {
+  .blend-workspace {
+    width: min(100% - 48px, 1180px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .blend-control {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .blend-intro,
+  .blend-workspace {
+    width: calc(100% - 28px);
+  }
+
+  .blend-intro {
+    min-height: auto;
+    padding-top: 48px;
+    padding-bottom: 35px;
+  }
+
+  .blend-intro h1 {
+    font-size: clamp(52px, 15vw, 72px);
+    letter-spacing: -2.6px;
+  }
+
+  .blend-canvas-wrap {
+    height: 470px;
+    min-height: 430px;
+  }
+
+  .blend-stage-header {
+    padding: 17px 18px;
+  }
+
+  .blend-stage-footer {
+    padding: 16px 18px;
+  }
+
+  .blend-stage-hint {
+    padding: 10px 18px;
+  }
+
+  .blend-control {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blend-product-card,
+  .blend-product-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* =====================================================
+   COFFEELAB V5 — REAL-TIME 3D STUDIO
+   No photographic background plate: cup, bowl, beans,
+   counter, grinder, jar and lighting are rendered geometry.
+===================================================== */
+.blend-stage {
+  border: 1px solid rgba(194, 148, 102, .52);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #130904;
+  box-shadow: 0 34px 100px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 236, 211, .08);
+}
+
+.blend-stage-header {
+  min-height: 88px;
+  padding: 19px 26px;
+  background: linear-gradient(112deg, #1a0e08 0%, #322014 52%, #1b100a 100%);
+  border-bottom: 1px solid rgba(197, 150, 103, .28);
+}
+
+.blend-stage-header > div > span {
+  color: #cda477;
+  font-size: 8px;
+  letter-spacing: 2.2px;
+}
+
+.blend-stage-header h2 {
+  color: #f4e9dc;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -.45px;
+}
+
+.stage-live {
+  color: #dfc5a5;
+  font-size: 8px;
+  letter-spacing: 1.35px;
+}
+
+.stage-live i {
+  background: #d0a363;
+  box-shadow: 0 0 13px rgba(216, 169, 91, .78);
+}
+
+.blend-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  isolation: isolate;
+  background: #120904;
+}
+
+.three-coffee-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #3b2114 0%, #1a0d07 56%, #100703 100%);
+}
+
+.three-coffee-stage > div,
+.three-coffee-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.three-coffee-stage canvas {
+  outline: none;
+  touch-action: pan-y;
+}
+
+.three-stage-hint {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: 3;
+  color: rgba(244, 220, 189, .65);
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.35px;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .65);
+}
+
+.three-stage-hint span {
+  color: #d6a66a;
+  padding: 0 5px;
+}
+
+.pour-status {
+  top: 22px;
+  left: 22px;
+  z-index: 4;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 224, 168, .42);
+  border-radius: 999px;
+  background: rgba(30, 17, 9, .86);
+  color: #fff6e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.pour-status > span {
+  background: #d2a765;
+  box-shadow: 0 0 9px rgba(210, 167, 101, .7);
+}
+
+.pour-status.pouring-active {
+  border-color: rgba(234, 190, 131, .8);
+  background: rgba(51, 29, 16, .88);
+  color: #fff2e2;
+}
+
+.stage-corner {
+  z-index: 4;
+  color: #eed7b9;
+  text-shadow: 0 2px 9px rgba(0, 0, 0, .8);
+}
+
+.stage-corner-left > span:first-child {
+  color: #e5b77d;
+}
+
+.stage-corner-left i {
+  background: rgba(225, 185, 136, .72);
+}
+
+.stage-corner-right {
+  color: #ead2b4;
+}
+
+.blend-stage-footer {
+  min-height: 88px;
+  padding: 19px 26px;
+  border-top: 1px solid rgba(197, 150, 103, .25);
+  background: linear-gradient(110deg, #24150d 0%, #1b100a 100%);
+}
+
+.blend-stage-footer > div:not(:last-child) {
+  border-right-color: rgba(232, 194, 151, .17);
+}
+
+.blend-stage-footer span {
+  color: #c7a783;
+}
+
+.blend-stage-footer strong {
+  color: #f5e8d8;
+}
+
+.blend-stage-footer strong small {
+  color: #c59b72;
+}
+
+.blend-stage-hint {
+  padding: 11px 24px;
+  border-top: 1px solid rgba(197, 150, 103, .16);
+  background: #130a06;
+  color: #bea184;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .blend-stage-header {
+    min-height: 76px;
+    padding: 15px 16px;
+  }
+
+  .blend-canvas-wrap {
+    aspect-ratio: 4 / 3;
+  }
+
+  .three-stage-hint {
+    top: 12px;
+    right: 12px;
+    max-width: 46%;
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .pour-status {
+    top: 11px;
+    left: 11px;
+    padding: 7px 9px;
+    font-size: 6px;
+  }
+
+  .stage-corner {
+    bottom: 11px;
+    font-size: 6px;
+  }
+
+  .blend-stage-footer {
+    padding: 14px 14px;
+    gap: 8px;
+  }
+
+  .blend-stage-footer span {
+    font-size: 6px;
+  }
+
+  .blend-stage-footer strong {
+    font-size: 12px;
+  }
+
+  .blend-stage-hint {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+}
+
+/* =====================================================
+   PREMIUM 3D STUDIO — MATERIAL / LIGHTING PRESENTATION
+===================================================== */
+.blend-stage {
+  border: 1px solid rgba(201, 157, 105, .52);
+  border-radius: 13px;
+  background: #100804;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, .52),
+    0 0 0 1px rgba(255, 232, 203, .035) inset,
+    0 1px 0 rgba(255, 236, 212, .10) inset;
+}
+
+.blend-stage-header {
+  min-height: 92px;
+  padding: 20px 28px;
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(148, 88, 48, .18), transparent 42%),
+    linear-gradient(110deg, #21130c 0%, #342014 54%, #1b0f09 100%);
+  border-bottom-color: rgba(199, 154, 99, .24);
+}
+
+.blend-stage-header > div > span {
+  color: #c69a6b;
+  font-size: 8px;
+  letter-spacing: 2.2px;
+}
+
+.blend-stage-header h2 {
+  color: #f5eadc;
+  font-size: clamp(21px, 1.85vw, 28px);
+  letter-spacing: -.5px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+
+.stage-live {
+  color: #d6b994;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.stage-live i {
+  background: #d4ab6f;
+  box-shadow: 0 0 12px rgba(223, 176, 106, .75);
+}
+
+.blend-canvas-wrap {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1.47 / 1;
+  isolation: isolate;
+  background: #0c0603;
+}
+
+.three-coffee-stage {
+  background:
+    radial-gradient(ellipse at 52% 42%, #3b2416 0%, #1b100a 54%, #0c0603 100%);
+}
+
+.three-coffee-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.three-stage-hint {
+  top: 18px;
+  right: 20px;
+  color: rgba(246, 222, 192, .68);
+  font-size: 7px;
+  letter-spacing: 1.45px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .85);
+}
+
+.pour-status {
+  top: 18px;
+  left: 18px;
+  border: 1px solid rgba(255, 224, 168, .44);
+  border-radius: 999px;
+  background: rgba(32, 18, 9, .88);
+  color: #fff6e8;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .34);
+}
+
+.stage-corner {
+  color: rgba(243, 218, 189, .84);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+}
+
+.blend-stage-footer {
+  min-height: 92px;
+  padding: 20px 27px;
+  background:
+    linear-gradient(105deg, #27170e 0%, #1a0f09 58%, #24150d 100%);
+  border-top: 1px solid rgba(202, 157, 105, .24);
+}
+
+.blend-stage-footer span {
+  color: #c6a681;
+  font-size: 7px;
+  letter-spacing: 1.35px;
+}
+
+.blend-stage-footer strong {
+  color: #f4e8da;
+  font-size: 15px;
+}
+
+.blend-stage-hint {
+  background: #120904;
+  color: #bda184;
+  border-top-color: rgba(201, 157, 105, .15);
+  font-size: 9px;
+}
+
+@media (min-width: 1500px) {
+  .blend-canvas-wrap {
+    aspect-ratio: 1.5 / 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .blend-canvas-wrap {
+    aspect-ratio: 1.36 / 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .blend-canvas-wrap {
+    aspect-ratio: 1.12 / 1;
+  }
+
+  .blend-stage-header {
+    min-height: 78px;
+    padding: 16px;
+  }
+
+  .blend-stage-footer {
+    padding: 15px 14px;
+  }
+}
+
+
+/* =====================================================
+   COFFEELAB V7 — SIGNATURE ATELIER FINISH
+   Responsive glass/brass controls, richer recipe metrics,
+   and a more refined studio presentation.
+===================================================== */
+.three-stage-controls {
+  position: absolute;
+  z-index: 8;
+  top: 18px;
+  right: 18px;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(226, 187, 137, .28);
+  border-radius: 999px;
+  background: rgba(32, 18, 9, .88);
+  box-shadow: 0 12px 32px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.three-stage-controls button {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(221, 185, 143, .16);
+  border-radius: 50%;
+  color: #f0ddc4;
+  background: rgba(255,255,255,.035);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.three-stage-controls button:hover {
+  background: rgba(183, 128, 73, .25);
+  border-color: rgba(225, 185, 133, .56);
+  transform: translateY(-1px);
+}
+.three-stage-controls .stage-quality-toggle {
+  width: auto;
+  min-width: 63px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: #e6c69d;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.three-stage-hint {
+  top: auto;
+  right: 20px;
+  bottom: 64px;
+  left: auto;
+  max-width: 55%;
+  text-align: right;
+}
+.blend-stage {
+  border-color: rgba(199, 153, 103, .60);
+  box-shadow: 0 38px 110px rgba(0,0,0,.48), 0 0 0 1px rgba(255,236,210,.045) inset;
+}
+.blend-stage-header {
+  background: radial-gradient(ellipse at 12% -30%, rgba(172,112,66,.24), transparent 50%), linear-gradient(115deg,#1d1009 0%,#382316 52%,#1a0e08 100%);
+}
+.blend-stage-footer {
+  background: linear-gradient(110deg,#2a190f 0%,#1b100a 55%,#2a190f 100%);
+}
+.product-swatch {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--bean-color) 72%, #eac79a), var(--bean-color) 58%, #28150c 100%);
+  box-shadow: inset 0 1px 4px rgba(255,255,255,.28), 0 5px 14px rgba(45,24,13,.18);
+}
+.product-bean-shape {
+  position: relative;
+  width: 19px;
+  height: 25px;
+  display: block;
+  border-radius: 48% 52% 48% 52% / 60% 60% 40% 40%;
+  transform: rotate(38deg);
+  background: linear-gradient(112deg,rgba(255,255,255,.48),transparent 29%), linear-gradient(145deg,#9b6841 0%,#4c2817 58%,#26140c 100%);
+  box-shadow: inset -2px -2px 4px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.26);
+}
+.product-bean-shape::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 9px;
+  width: 2px;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  background: linear-gradient(180deg,#d8b38a,#32190d);
+  opacity: .92;
+}
+.product-selected-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: #9c724d;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.composition-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.composition-heading-actions > span {
+  color: #987756;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+.composition-heading-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #947355;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  cursor: pointer;
+}
+.composition-heading-actions button:hover { color: #4d2a18; }
+.composition-heading-actions button:disabled { opacity: .45; cursor: wait; }
+.selected-share-track {
+  width: min(100%, 145px);
+  height: 3px;
+  margin-top: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(95,63,40,.12);
+}
+.selected-share-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: 0 0 9px rgba(135,84,48,.32);
+}
+.blend-taste-section {
+  margin-top: 25px;
+  padding: 22px 20px 18px;
+  border: 1px solid rgba(122,83,54,.17);
+  border-radius: 13px;
+  background: linear-gradient(140deg,rgba(255,255,255,.64),rgba(246,238,226,.52));
+  box-shadow: 0 14px 34px rgba(67,41,22,.045);
+}
+.blend-taste-section .blend-products-heading { margin-bottom: 17px; }
+.taste-meter { margin: 13px 0; }
+.taste-meter > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+  color: #6f5138;
+  font-size: 10px;
+}
+.taste-meter strong { color: #392519; font-size: 10px; font-weight: 600; }
+.taste-meter-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(89,60,39,.12);
+}
+.taste-meter-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#70442a,#c08b56 65%,#e1bd8a);
+  box-shadow: 0 0 10px rgba(177,125,72,.22);
+  transition: width .45s cubic-bezier(.2,.7,.2,1);
+}
+.blend-taste-section > p {
+  margin: 15px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid rgba(122,83,54,.14);
+  color: #987b5d;
+  font-family: Georgia,serif;
+  font-size: 12px;
+  font-style: italic;
+}
+.blend-product-card.is-selected {
+  border-color: rgba(170,116,70,.62);
+  box-shadow: 0 10px 30px rgba(88,53,29,.085), 0 0 0 1px rgba(181,129,82,.10) inset;
+}
+.blend-product-card.is-selected::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg,#bd8b58,#7a4a2b);
+}
+.blend-product-card { position: relative; }
+.blend-product-card .product-add-button { transition: background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease; }
+.blend-product-card .product-add-button:hover:not(:disabled) {
+  background: #322015;
+  border-color: #322015;
+  color: #f6eadd;
+  transform: translateY(-1px);
+}
+.blend-control {
+  box-shadow: 0 30px 85px rgba(0,0,0,.11), inset 0 1px 0 rgba(255,255,255,.82);
+}
+.blend-summary {
+  border: 1px solid rgba(157,112,72,.25);
+  box-shadow: 0 14px 36px rgba(61,39,22,.08);
+}
+@media (max-width: 760px) {
+  .three-stage-controls { top: 10px; right: 10px; bottom: auto; gap: 4px; padding: 4px; }
+  .three-stage-controls button { width: 27px; height: 27px; font-size: 14px; }
+  .three-stage-controls .stage-quality-toggle { min-width: 56px; padding: 0 7px; font-size: 6px; }
+  .three-stage-hint { bottom: 48px; right: 12px; max-width: 64%; font-size: 6px; }
+  .blend-taste-section { margin-top: 19px; padding: 17px 14px 14px; }
+  .composition-heading-actions { gap: 7px; }
+  .composition-heading-actions button { font-size: 6px; }
+}
+
+/* V9 HOTFIX — fixed viewport, bounded stage canvas, and controls stay inside the studio */
+.blend-workspace {
+  width: min(calc(100% - 48px), 1760px) !important;
+  grid-template-columns: minmax(0, 1.58fr) minmax(390px, .82fr) !important;
+  gap: 24px !important;
+  overflow: visible !important;
+}
+.blend-workspace > *,
+.blend-stage,
+.blend-control {
+  min-width: 0 !important;
+}
+.blend-canvas-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: clamp(540px, 68vh, 710px) !important;
+  min-height: 520px !important;
+  max-height: 710px !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: #130a06 !important;
+}
+.three-coffee-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: #130a06 !important;
+}
+.three-coffee-stage > div:first-child {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.three-coffee-stage canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  outline: 0 !important;
+}
+.three-stage-controls {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 20 !important;
+}
+.pour-status {
+  top: 18px !important;
+  left: 18px !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: 12 !important;
+  max-width: calc(100% - 160px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(25, 14, 8, .78) !important;
+  color: #f2e3d1 !important;
+  border-color: rgba(211, 164, 109, .42) !important;
+}
+.stage-corner {
+  z-index: 12 !important;
+}
+.three-stage-hint {
+  z-index: 12 !important;
+  pointer-events: none;
+}
+@media (max-width: 1280px) {
+  .blend-workspace {
+    width: min(calc(100% - 36px), 1100px) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .blend-canvas-wrap {
+    height: min(68vh, 680px) !important;
+    min-height: 500px !important;
+  }
+}
+@media (max-width: 760px) {
+  .blend-workspace {
+    width: calc(100% - 24px) !important;
+  }
+  .blend-canvas-wrap {
+    height: 460px !important;
+    min-height: 420px !important;
+  }
+  .three-stage-controls {
+    top: 10px !important;
+    right: 10px !important;
+  }
+  .pour-status {
+    top: 10px !important;
+    left: 10px !important;
+    max-width: calc(100% - 140px);
+  }
+}
+
+.lab-group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.lab-group-tabs button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 96, 56, 0.28);
+  background: rgba(255, 255, 255, 0.55);
+  color: #4b3525;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lab-group-tabs button small {
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.lab-group-tabs button:hover {
+  border-color: #8c5f36;
+}
+
+.lab-group-tabs button.active {
+  background: #2b1b11;
+  border-color: #2b1b11;
+  color: #f6e9d7;
+}
+
+.lab-scrollable-grid {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.blend-brand-logo-wrap {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.blend-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.blend-shop-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(198, 151, 100, 0.48);
+  background: rgba(198, 151, 100, 0.12);
+  color: #f3e4d0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-decoration: none;
+  transition: all 0.24s ease;
+}
+
+.blend-shop-link:hover {
+  border-color: #bd8961;
+  background: #bd8961;
+  color: #16100c;
+}
+
+.lab-cart-btn {
+  background: rgba(198, 151, 100, 0.14);
+  color: #f3e4d0;
+  border-color: rgba(198, 151, 100, 0.48);
+}
+
+.lab-cart-btn:hover {
+  background: rgba(198, 151, 100, 0.26);
+}
+
+/* =====================================================
+   COFFEELAB — RESPONSIVE 3D STUDIO (DESKTOP / TABLET / PHONE)
+===================================================== */
+.blend-page {
+  max-width: 100%;
+  overflow-x: clip;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.blend-canvas-wrap {
+  height: auto !important;
+  min-height: 460px !important;
+  max-height: 700px !important;
+  aspect-ratio: 4 / 3 !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  background: #120804 !important;
+}
+
+.blend-canvas-wrap > .coffee-3d-stage {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+/* Tablets & compact laptops (<= 1280px) */
+@media (max-width: 1280px) {
+  .blend-workspace {
+    width: min(calc(100% - 32px), 1040px) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  .blend-stage {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .blend-canvas-wrap {
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 360px !important;
+    max-height: 58vh !important;
+  }
+
+  .blend-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Phones (<= 760px) — clean ergonomics, readable text & 44px touch targets */
+@media (max-width: 760px) {
+  .blend-page-header {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  .blend-header-right {
+    gap: 8px;
+  }
+
+  .blend-shop-link {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 9.5px;
+    letter-spacing: 0.9px;
+  }
+
+  .blend-back-link {
+    min-height: 40px;
+    padding: 0 8px;
+    font-size: 9.5px !important;
+    letter-spacing: 0.8px;
+    gap: 4px;
+  }
+
+  .blend-intro {
+    width: calc(100% - 28px);
+    padding: 36px 0 22px;
+    gap: 16px;
+  }
+
+  .blend-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .blend-intro h1 {
+    margin-top: 14px;
+    font-size: clamp(38px, 11vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -1.5px;
+  }
+
+  .blend-intro-main p {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .blend-intro-side {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .blend-instruction {
+    width: calc(100% - 28px);
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .blend-instruction > div {
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 11px !important;
+    letter-spacing: .9px;
+  }
+
+  .instruction-number {
+    font-size: 14px;
+  }
+
+  .blend-workspace {
+    width: calc(100% - 24px) !important;
+    gap: 18px !important;
+    padding-bottom: 36px;
+  }
+
+  .blend-stage-header {
+    padding: 14px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .blend-stage-header span {
+    font-size: 9.5px;
+  }
+
+  .blend-stage-header h2 {
+    font-size: 18px;
+  }
+
+  .stage-live {
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+
+  .blend-canvas-wrap {
+    aspect-ratio: auto !important;
+    height: clamp(300px, 48svh, 410px) !important;
+    min-height: 290px !important;
+    max-height: 420px !important;
+  }
+
+  .pour-status {
+    top: 10px !important;
+    left: 10px !important;
+    max-width: calc(100% - 20px);
+    font-size: 9px !important;
+    padding: 7px 11px;
+  }
+
+  .stage-corner {
+    font-size: 9px !important;
+    bottom: 10px !important;
+  }
+
+  .stage-corner-left {
+    left: 12px !important;
+  }
+
+  .stage-corner-right {
+    right: 12px !important;
+  }
+
+  .blend-stage-footer {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+
+  .blend-stage-footer span {
+    font-size: 9px !important;
+    letter-spacing: .7px;
+  }
+
+  .blend-stage-footer strong {
+    font-size: 16px !important;
+  }
+
+  .blend-stage-hint {
+    font-size: 12px;
+    line-height: 1.55;
+    padding: 12px 14px;
+  }
+
+  .blend-control {
+    padding: 16px 14px;
+  }
+
+  .mode-switch button,
+  .grind-options button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .blend-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .blend-product-card {
+    padding: 14px 12px;
+  }
+
+  .blend-product-card h4 {
+    font-size: 15px;
+  }
+
+  .blend-product-card p,
+  .blend-product-card span {
+    font-size: 11.5px;
+  }
+
+  .product-add-button {
+    min-height: 42px;
+    font-size: 11px !important;
+    letter-spacing: .8px;
+  }
+
+  .composition-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .composition-item button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .blend-cart-button {
+    min-height: 50px;
+    font-size: 12px !important;
+    letter-spacing: 1px;
+    padding: 0 16px;
+  }
+
+  .blend-page-footer {
+    width: calc(100% - 28px);
+    font-size: 10px !important;
+    letter-spacing: .8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Narrow phones (<= 480px) — single-column product cards so text never squeezes */
+@media (max-width: 480px) {
+  .blend-product-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .blend-canvas-wrap {
+    height: clamp(280px, 44svh, 360px) !important;
+    min-height: 270px !important;
+  }
+
+  .stage-corner-right {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   MAISON CHETREFYL© — UNIFIED OBSIDIAN-VELVET & MOLTEN COPPER 3D LAB THEME
+   100% Cohesive with HomePage (/) and Boutique Shop (/magaza)
+========================================================================= */
+@keyframes labBeamDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) rotate(-20deg) scale(1);
+    opacity: .38;
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) rotate(-16deg) scale(1.06);
+    opacity: .68;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-20deg) scale(1);
+    opacity: .38;
+  }
+}
+
+@keyframes labSheen {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-24deg);
+  }
+}
+
+.blend-page {
+  position: relative;
+  overflow: visible !important;
+  overflow-x: clip !important;
+  padding-top: 88px;
+  padding-bottom: 0;
+  background: linear-gradient(180deg, rgba(42, 23, 10, 0.14) 0%, rgba(48, 26, 11, 0.06) 52%, rgba(34, 18, 8, 0.2) 100%) !important;
+  color: #fff9f0;
+}
+
+.lab-ambient-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 162, 0.14) 0%,
+    rgba(232, 166, 86, 0.05) 40%,
+    transparent 68%
+  );
+}
+
+/* Replaced by global bright blurred liquid LivingHoneyCanvas */
+.lab-light-beam {
+  display: none !important;
+}
+
+.lab-light-beam-1 {
+  left: 4%;
+  width: 46vw;
+  background: radial-gradient(ellipse at 50% 45%, rgba(226, 168, 114, 0.14) 0%, transparent 70%);
+}
+
+.lab-light-beam-2 {
+  right: 6%;
+  width: 40vw;
+  animation-delay: -9s;
+  background: radial-gradient(ellipse at 50% 50%, rgba(196, 120, 64, 0.13) 0%, transparent 70%);
+}
+
+.lab-fixed-header {
+  position: fixed !important;
+  background: rgba(42, 23, 10, 0.84) !important;
+  border-bottom: 1px solid rgba(255, 228, 178, 0.26) !important;
+}
+
+.lab-fixed-header .navigation a.nav-is-current {
+  color: #fffaf3;
+}
+
+.lab-fixed-header .navigation a.nav-is-current::after {
+  transform: scaleX(1);
+}
+
+.blend-intro,
+.blend-instruction,
+.blend-workspace {
+  position: relative;
+  z-index: 2;
+}
+
+.lab-title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.lab-title-line > span {
+  display: block;
+  transform-origin: left bottom;
+}
+
+.blend-eyebrow {
+  color: #fff2cc !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 10px rgba(34, 16, 5, 0.36);
+}
+
+.blend-intro-side {
+  color: #fff2dc !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 10px rgba(34, 16, 5, 0.36);
+}
+
+.blend-intro h1 {
+  font-family: var(--serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.025em !important;
+  color: #fffaf3 !important;
+  text-shadow: 0 8px 30px rgba(32, 15, 5, 0.42);
+}
+
+.blend-intro-main p {
+  color: #fff0dc !important;
+  text-shadow: 0 2px 14px rgba(32, 15, 5, 0.35);
+}
+
+.blend-intro h1 em {
+  font-style: italic;
+  background: linear-gradient(120deg, #fff5d8 0%, #ffd27d 38%, #fff8e4 62%, #f4b252 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: honeyTextShimmer 9s ease-in-out infinite;
+}
+
+.blend-instruction {
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, rgba(56, 31, 14, 0.86), rgba(38, 21, 9, 0.92));
+  border: 1px solid rgba(255, 224, 162, 0.34);
+  box-shadow: 0 20px 48px rgba(24, 11, 3, 0.28), inset 0 1px 0 rgba(255, 244, 214, 0.24);
+}
+
+/* Stage Frame Refinement — Brushed Champagne-Honey Bezel */
+.blend-stage {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 224, 162, 0.48) !important;
+  background: #2b170a !important;
+  box-shadow:
+    0 34px 96px rgba(24, 11, 3, 0.44),
+    0 0 76px -18px rgba(255, 206, 112, 0.44),
+    inset 0 1px 0 rgba(255, 244, 214, 0.28) !important;
+}
+
+.blend-stage-header {
+  background: linear-gradient(112deg, #4c2a13 0%, #6b3d1a 52%, #3f220f 100%) !important;
+  border-bottom: 1px solid rgba(255, 224, 162, 0.32) !important;
+}
+
+.blend-stage-header > div > span {
+  color: #ffe2a8 !important;
+}
+
+.blend-stage-header h2 {
+  font-family: var(--serif) !important;
+  color: #fffaf3 !important;
+}
+
+.stage-live {
+  color: #ffe8bc !important;
+}
+
+.stage-live i {
+  background: #ffd070 !important;
+  box-shadow: 0 0 12px rgba(255, 208, 112, 0.85) !important;
+}
+
+.stage-live,
+.pour-status {
+  border-radius: 999px !important;
+}
+
+.blend-stage-footer {
+  background: linear-gradient(110deg, #4b2a13, #351d0c) !important;
+  border-top: 1px solid rgba(255, 224, 162, 0.28);
+}
+
+.blend-stage-hint {
+  background: #2c170a !important;
+  border-top: 1px solid rgba(255, 224, 162, 0.18);
+  color: #f3d8b0 !important;
+}
+
+/* WARM HONEY-GOLD & SATIN ROASTED ESPRESSO CONTROL SUITE */
+.blend-control {
+  top: 104px !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 224, 162, 0.36) !important;
+  background: linear-gradient(165deg, rgba(54, 30, 14, 0.9) 0%, rgba(34, 19, 8, 0.95) 100%) !important;
+  color: #fff9f0 !important;
+  box-shadow:
+    0 30px 88px rgba(24, 11, 3, 0.4),
+    inset 0 1px 0 rgba(255, 244, 214, 0.26) !important;
+}
+
+.blend-control-header {
+  border-bottom-color: rgba(242, 224, 202, 0.12) !important;
+  color: #e2b484 !important;
+}
+
+.blend-control-header span {
+  color: #cf9562 !important;
+}
+
+.blend-mode-section label,
+.blend-name-section label {
+  color: #dfd3c6 !important;
+}
+
+.blend-mode-switch {
+  border-radius: 999px !important;
+  background: rgba(16, 11, 8, 0.72) !important;
+  border: 1px solid rgba(242, 224, 202, 0.13) !important;
+  padding: 5px;
+}
+
+.blend-mode-switch button {
+  border-radius: 999px !important;
+  color: #c6b5a2 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: all 0.42s var(--ease-silk) !important;
+}
+
+.blend-mode-switch button:hover,
+.blend-mode-switch button:not(.active):hover {
+  color: #fff8ee !important;
+  background: rgba(207, 149, 98, 0.15) !important;
+}
+
+.blend-mode-switch button.active {
+  background: linear-gradient(135deg, #f2be6e 0%, #d48c3e 100%) !important;
+  color: #24140a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 22px rgba(240, 176, 86, 0.36), inset 0 1px 0 rgba(255, 248, 228, 0.55);
+}
+
+.blend-products-heading span {
+  color: #cf9562 !important;
+}
+
+.blend-products-heading h3 {
+  color: #fff8ee !important;
+  font-family: var(--serif) !important;
+}
+
+.composition-heading-actions button {
+  border-radius: 999px !important;
+  color: #e2b484 !important;
+  border-color: rgba(226, 176, 126, 0.32) !important;
+  background: rgba(207, 149, 98, 0.1) !important;
+  transition: all 0.38s var(--ease-silk) !important;
+}
+
+.composition-heading-actions button:hover {
+  background: rgba(240, 138, 122, 0.16) !important;
+  border-color: #f08a7a !important;
+  color: #f7a294 !important;
+  transform: translateY(-1px);
+}
+
+/* Soft Warm Pill Group Tabs */
+.lab-group-tabs button {
+  border-radius: 999px !important;
+  border: 1px solid rgba(242, 224, 202, 0.15) !important;
+  background: rgba(242, 224, 202, 0.04) !important;
+  color: #d8cab9 !important;
+  transition: all 0.42s var(--ease-silk) !important;
+}
+
+.lab-group-tabs button:hover {
+  border-color: rgba(229, 183, 135, 0.65) !important;
+  background: rgba(207, 149, 98, 0.14) !important;
+  color: #fffaf3 !important;
+  transform: translateY(-1px);
+}
+
+.lab-group-tabs button.active {
+  background: linear-gradient(135deg, #f2be6e 0%, #d48c3e 100%) !important;
+  border-color: rgba(255, 228, 174, 0.78) !important;
+  color: #24140a !important;
+  box-shadow: 0 8px 20px rgba(240, 176, 86, 0.32);
+}
+
+/* Custom Sleek Scrollbar inside 21-Coffee Grid */
+.lab-scrollable-grid::-webkit-scrollbar {
+  width: 5px;
+}
+.lab-scrollable-grid::-webkit-scrollbar-track {
+  background: rgba(242, 224, 202, 0.04);
+  border-radius: 999px;
+}
+.lab-scrollable-grid::-webkit-scrollbar-thumb {
+  background: rgba(207, 149, 98, 0.42);
+  border-radius: 999px;
+}
+
+/* Warm Illuminated Espresso Coffee Cards */
+.blend-product-card {
+  --mx: -999px;
+  --my: -999px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  background: linear-gradient(165deg, rgba(84, 54, 31, 0.72), rgba(50, 31, 18, 0.86)) !important;
+  border: 1px solid rgba(250, 214, 156, 0.2) !important;
+  color: #fff8ee !important;
+  box-shadow: 0 10px 26px rgba(18, 9, 3, 0.26) !important;
+  transition:
+    transform 0.48s var(--ease-silk),
+    border-color 0.42s var(--ease-silk),
+    box-shadow 0.48s var(--ease-silk),
+    background 0.42s ease !important;
+}
+
+.blend-product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(229, 183, 135, 0.2),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-silk);
+}
+
+.blend-product-card:hover::after {
+  opacity: 1;
+}
+
+.blend-product-card:hover {
+  transform: translateY(-3px) !important;
+  background: linear-gradient(180deg, rgba(48, 35, 26, 0.96), rgba(30, 22, 16, 0.98)) !important;
+  border-color: rgba(226, 176, 126, 0.48) !important;
+  box-shadow: 0 18px 36px rgba(10, 5, 2, 0.42) !important;
+}
+
+.blend-product-card.is-selected {
+  background: linear-gradient(180deg, rgba(50, 37, 26, 0.96), rgba(31, 22, 16, 0.98)) !important;
+  border-color: rgba(226, 176, 126, 0.72) !important;
+  box-shadow: 0 0 0 1px rgba(214, 156, 102, 0.28), 0 16px 34px rgba(10, 5, 2, 0.44) !important;
+}
+
+.product-origin {
+  color: #cf9562 !important;
+}
+
+.blend-product-card h4 {
+  color: #fff8ee !important;
+  font-family: var(--serif) !important;
+}
+
+.blend-product-card p {
+  color: #b7a592 !important;
+}
+
+.product-price {
+  color: #ebc89e !important;
+}
+
+.product-price small {
+  color: #a69584 !important;
+}
+
+.product-selected-tag {
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #f2be6e, #d48c3e) !important;
+  color: #24140a !important;
+}
+
+.product-add-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 224, 162, 0.48) !important;
+  background: rgba(242, 186, 98, 0.14) !important;
+  color: #fff6e6 !important;
+  transition: all 0.42s var(--ease-silk) !important;
+}
+
+.product-add-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f2be6e, #d48c3e) !important;
+  border-color: rgba(255, 232, 184, 0.85) !important;
+  color: #24140a !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px rgba(18, 9, 3, 0.34), 0 0 22px -6px rgba(244, 186, 98, 0.48);
+}
+
+.product-add-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Composition, Taste Meters, Grind, Input & Summary */
+.blend-empty-list {
+  border-radius: 16px !important;
+  border: 1px dashed rgba(242, 224, 202, 0.18) !important;
+  background: rgba(242, 224, 202, 0.025) !important;
+  color: #b7a592 !important;
+}
+
+.blend-empty-list span {
+  color: #f2e8dc !important;
+}
+
+.selected-item {
+  border-radius: 16px !important;
+  background: rgba(242, 224, 202, 0.04) !important;
+  border: 1px solid rgba(242, 224, 202, 0.11) !important;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.selected-item:hover {
+  border-color: rgba(226, 176, 126, 0.28) !important;
+  background: rgba(242, 224, 202, 0.06) !important;
+}
+
+.selected-info strong {
+  color: #f6efe5 !important;
+}
+
+.selected-info span {
+  color: #b7a592 !important;
+}
+
+.selected-share-track,
+.taste-meter-track {
+  background: rgba(242, 224, 202, 0.09) !important;
+}
+
+.taste-meter-track i {
+  background: linear-gradient(90deg, #b87c4b, #cf9562 55%, #ebc494) !important;
+}
+
+.blend-taste-section {
+  background: linear-gradient(160deg, rgba(64, 41, 24, 0.86), rgba(40, 25, 14, 0.92)) !important;
+  border: 1px solid rgba(250, 214, 156, 0.2) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+.blend-taste-section > p {
+  border-top-color: rgba(242, 224, 202, 0.1) !important;
+  color: #b7a592 !important;
+}
+
+.taste-meter > div:first-child {
+  color: #cfc0b0 !important;
+}
+
+.taste-meter-track {
+  background: rgba(242, 224, 202, 0.1) !important;
+}
+
+.taste-meter-track i {
+  background: linear-gradient(90deg, #cf8638, #f0b860 55%, #ffe09e) !important;
+  box-shadow: none !important;
+}
+
+.taste-meter span {
+  color: #cfc0b0 !important;
+}
+
+.taste-meter strong {
+  color: #f6efe5 !important;
+}
+
+.blend-selected-section,
+.grind-section,
+.blend-mode-section,
+.blend-name-section {
+  border-color: rgba(242, 224, 202, 0.1) !important;
+}
+
+.product-swatch {
+  border: 1px solid rgba(226, 176, 126, 0.45) !important;
+  box-shadow: 0 6px 16px rgba(10, 5, 2, 0.42) !important;
+}
+
+.blend-instruction > div > span:last-child {
+  color: #dfd3c6 !important;
+}
+
+.instruction-number {
+  color: #cf9562 !important;
+}
+
+.blend-stage-footer span {
+  color: #c8a380 !important;
+}
+
+.blend-stage-footer strong {
+  color: #f8f0e6 !important;
+}
+
+.gram-control {
+  border-radius: 999px !important;
+  border-color: rgba(226, 176, 126, 0.4) !important;
+  background: rgba(207, 149, 98, 0.12) !important;
+  padding: 2px;
+}
+
+.gram-control button {
+  border-radius: 50% !important;
+  color: #f6efe5 !important;
+  transition: all 0.32s var(--ease-silk) !important;
+}
+
+.gram-control button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dba36f, #c18553) !important;
+  color: #1c120b !important;
+}
+
+.gram-control strong {
+  color: #f8f0e6 !important;
+}
+
+.remove-selected {
+  color: #ab9a88 !important;
+  transition: color 0.3s ease !important;
+}
+
+.remove-selected:hover:not(:disabled) {
+  color: #f49788 !important;
+}
+
+.grind-options button {
+  border-radius: 999px !important;
+  border: 1px solid rgba(242, 224, 202, 0.16) !important;
+  background: rgba(242, 224, 202, 0.04) !important;
+  color: #dfd3c6 !important;
+  transition: all 0.42s var(--ease-silk) !important;
+}
+
+.grind-options button:hover {
+  border-color: rgba(229, 183, 135, 0.65) !important;
+  background: rgba(207, 149, 98, 0.14) !important;
+  color: #fffaf3 !important;
+  transform: translateY(-1px);
+}
+
+.grind-options button.active {
+  background: linear-gradient(135deg, #f2be6e 0%, #d48c3e 100%) !important;
+  border-color: rgba(255, 228, 174, 0.78) !important;
+  color: #24140a !important;
+  box-shadow: 0 8px 20px rgba(240, 176, 86, 0.32);
+}
+
+.blend-name-section input {
+  border-radius: 999px !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  border: 1px solid rgba(242, 224, 202, 0.16) !important;
+  background: rgba(16, 11, 8, 0.7) !important;
+  color: #f8f0e6 !important;
+  transition: border-color 0.38s var(--ease-silk), box-shadow 0.38s var(--ease-silk), background 0.35s ease !important;
+}
+
+.blend-name-section input:focus {
+  border-color: #e5b787 !important;
+  background: rgba(22, 16, 11, 0.94) !important;
+  box-shadow: 0 0 0 3px rgba(207, 149, 98, 0.18) !important;
+  color: #fffaf3 !important;
+}
+
+.blend-summary {
+  border-radius: 20px !important;
+  border: 1px solid rgba(250, 214, 156, 0.36) !important;
+  background:
+    radial-gradient(90% 100% at 15% 0%, rgba(244, 186, 98, 0.24), transparent 65%),
+    linear-gradient(160deg, rgba(72, 46, 26, 0.92) 0%, rgba(44, 28, 16, 0.96) 100%) !important;
+}
+
+.summary-top span {
+  color: #cf9562 !important;
+}
+
+.summary-price-row small,
+.blend-summary > p {
+  color: #b7a592 !important;
+}
+
+.summary-price-row strong {
+  color: #fff8ee !important;
+  font-family: var(--serif) !important;
+}
+
+.blend-cart-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 228, 174, 0.52) !important;
+  background: linear-gradient(135deg, #f2be6e 0%, #d48c3e 100%) !important;
+  color: #24140a !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 14px 32px rgba(24, 11, 3, 0.4),
+    0 0 28px -8px rgba(244, 186, 98, 0.44),
+    inset 0 1px 0 rgba(255, 248, 228, 0.55);
+  transition:
+    transform 0.48s var(--ease-silk),
+    box-shadow 0.48s var(--ease-silk),
+    filter 0.35s ease !important;
+}
+
+.blend-cart-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 236, 0.48), transparent);
+  transform: translateX(-160%) skewX(-24deg);
+}
+
+.blend-cart-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-2px) scale(1.012);
+  box-shadow:
+    0 20px 42px rgba(10, 5, 2, 0.48),
+    0 0 32px -6px rgba(224, 168, 114, 0.5) !important;
+}
+
+.blend-cart-button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.blend-cart-button:hover:not(:disabled)::after {
+  animation: labSheen 0.9s var(--ease-silk) forwards;
+}
+
+.blend-toast {
+  border-radius: 999px !important;
+  background: rgba(26, 18, 13, 0.95) !important;
+  border: 1px solid rgba(226, 176, 126, 0.5) !important;
+  color: #f8efe4 !important;
+}
+
+@media (max-width: 1024px) {
+  .lab-ambient-cursor,
+  .lab-light-beam {
+    display: none !important;
+  }
+
+  .blend-control {
+    top: auto !important;
+    position: relative !important;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  /* Prevent awkward nested scrolling inside tablet/phone viewports */
+  .lab-scrollable-grid {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Sticky Live 3D Stage on Portrait Tablets & Phones (tall enough viewports)
+   so tapping "Harmana ekle" shows live 3D beans pouring right above your thumb! */
+@media (max-width: 1024px) and (min-height: 580px) {
+  .blend-stage {
+    position: sticky !important;
+    top: 80px !important;
+    z-index: 30 !important;
+    box-shadow:
+      0 18px 44px rgba(18, 8, 2, 0.52),
+      0 0 0 1px rgba(255, 224, 162, 0.28) !important;
+  }
+
+  .blend-stage-hint {
+    display: none !important;
+  }
+
+  .blend-canvas-wrap {
+    aspect-ratio: auto !important;
+    height: clamp(225px, 31dvh, 300px) !important;
+    min-height: 215px !important;
+    max-height: 310px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .blend-page {
+    padding-top: 72px;
+  }
+
+  .blend-stage {
+    top: 72px !important;
+    border-radius: 18px !important;
+  }
+
+  /* Trim verbose stage header on phones so the live 3D pour + coffee list fit together cleanly */
+  .blend-stage-header,
+  .blend-stage-hint,
+  .stage-corner {
+    display: none !important;
+  }
+
+  .blend-canvas-wrap {
+    aspect-ratio: auto !important;
+    height: clamp(190px, 28dvh, 244px) !important;
+    min-height: 184px !important;
+    max-height: 248px !important;
+  }
+
+  .blend-stage-footer {
+    min-height: 0 !important;
+    padding: 9px 10px !important;
+    gap: 6px !important;
+  }
+
+  .blend-stage-footer span {
+    font-size: 8px !important;
+    letter-spacing: 0.6px !important;
+  }
+
+  .blend-stage-footer strong {
+    font-size: 14px !important;
+  }
+
+  .pour-status {
+    top: 10px !important;
+    left: 10px !important;
+    transform: none !important;
+    max-width: calc(100% - 20px);
+    padding: 6px 10px !important;
+    font-size: 8.5px !important;
+    letter-spacing: 0.7px !important;
+  }
+
+  .lab-ambient-cursor,
+  .lab-light-beam {
+    display: none !important;
+  }
+
+  .lab-group-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .lab-group-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lab-group-tabs button {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 11.5px;
+  }
+
+  .blend-mode-switch button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .blend-name-section input {
+    height: 46px;
+    font-size: 16px !important;
+  }
+
+  .selected-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .gram-control button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .summary-price-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .blend-cart-button {
+    width: 100%;
+    justify-content: center;
+    min-height: 50px;
+  }
+
+  .blend-toast {
+    left: 14px !important;
+    right: 14px !important;
+    bottom: max(16px, env(safe-area-inset-bottom)) !important;
+    transform: none !important;
+    width: auto !important;
+  }
+}
+
+/* Landscape phones (short viewport height) — unstick stage so scrolling stays spacious */
+@media (max-width: 1024px) and (max-height: 579px) {
+  .blend-stage {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .blend-canvas-wrap {
+    height: 220px !important;
+    min-height: 200px !important;
+    max-height: 240px !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lab-ambient-cursor,
+  .blend-product-card::after {
+    display: none !important;
+  }
+
+  .blend-product-card:hover {
+    transform: none !important;
+  }
+}
+

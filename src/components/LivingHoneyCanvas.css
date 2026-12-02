@@ -1,0 +1,167 @@
+/* =========================================================================
+   CHETREFYL© RAZOR-SHARP BRIGHT HONEY ↔ CARAMEL ↔ COFFEE SHIFTING BACKDROP
+   - ZERO blur, ZERO canvas, ZERO JS loop, ZERO main-thread repaint
+   - 100% GPU-composited crisp HD linear gradient crossfades + satin sweep
+   - Locked 60–120fps across desktop, tablet, and phone
+========================================================================= */
+
+@keyframes lhGoldFade {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes lhCaramelFade {
+  0% {
+    opacity: 0.12;
+  }
+  38% {
+    opacity: 0.92;
+  }
+  72% {
+    opacity: 0.06;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes lhSatinGlide {
+  0% {
+    transform: translate3d(-24%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(24%, 0, 0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-24%, 0, 0);
+    opacity: 0.35;
+  }
+}
+
+.living-honey-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background: #8c4f1d;
+}
+
+.lh-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Layer 1 — Crisp Bright Sunlit Wildflower Honey → Caramel → Warm Coffee */
+.lh-layer-1 {
+  background: linear-gradient(
+    132deg,
+    #e8a848 0%,
+    #cc822b 28%,
+    #98541e 62%,
+    #5a2f12 100%
+  );
+}
+
+/* Layer 2 — Radiant Liquid Blossom Honey → Molten Amber → Roasted Hazelnut */
+.lh-layer-2 {
+  background: linear-gradient(
+    118deg,
+    #f2ba5c 0%,
+    #da9136 34%,
+    #a85d22 68%,
+    #6a3816 100%
+  );
+  animation: lhGoldFade 14s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Layer 3 — Counter-angle Warm Mocha → Golden Toffee → Sunlit Honey */
+.lh-layer-3 {
+  background: linear-gradient(
+    152deg,
+    #6b3815 0%,
+    #ad6325 38%,
+    #e6a345 74%,
+    #ca7f2a 100%
+  );
+  animation: lhCaramelFade 21s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Crisp satin light sheen sweeping smoothly across (ZERO blur!) */
+.lh-satin-sheen {
+  position: absolute;
+  inset: 0 -28%;
+  background: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(255, 236, 182, 0.2) 48%,
+    rgba(255, 246, 214, 0.28) 52%,
+    rgba(255, 224, 152, 0.14) 57%,
+    transparent 74%
+  );
+  animation: lhSatinGlide 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Route-specific luminous honey harmony (Home / Shop / 3D Lab) */
+.living-honey-canvas.is-shop .lh-layer-1 {
+  background: linear-gradient(
+    130deg,
+    #edb152 0%,
+    #d08730 32%,
+    #9a5620 66%,
+    #5e3113 100%
+  );
+}
+
+.living-honey-canvas.is-lab .lh-layer-1 {
+  background: linear-gradient(
+    132deg,
+    #e8a848 0%,
+    #cc822b 30%,
+    #96521d 64%,
+    #582e12 100%
+  );
+}
+
+.living-honey-canvas.is-lab .lh-layer-2 {
+  background: linear-gradient(
+    118deg,
+    #f2ba5c 0%,
+    #d88f35 34%,
+    #a45a21 68%,
+    #663514 100%
+  );
+}
+
+/* Compact mobile: crisp 2-layer honey ↔ coffee color shift for peak 60–120fps */
+@media (max-width: 760px) {
+  .lh-satin-sheen {
+    display: none;
+  }
+
+  .lh-layer-2 {
+    animation-duration: 15s;
+  }
+
+  .lh-layer-3 {
+    animation-duration: 22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-layer-2,
+  .lh-layer-3,
+  .lh-satin-sheen {
+    animation: none !important;
+  }
+}

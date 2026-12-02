@@ -1,0 +1,189 @@
+/* =========================================================================
+   CHETREFYL© INTERACTIVE FOOTER — TACTILE SOCIAL ORBS & SPOTLIGHT WORDMARK
+========================================================================= */
+
+@keyframes socialOrbWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-13deg);
+  }
+  55% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+
+.footer-connect-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.footer-connect-kicker {
+  color: #b9a48e;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+}
+
+/* Tactile Warm-Glass Social / Direct Contact Pill Bar */
+.footer-social-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(46, 26, 13, 0.92);
+  border: 1px solid rgba(255, 228, 174, 0.28);
+  box-shadow:
+    0 18px 42px rgba(8, 4, 2, 0.44),
+    inset 0 1px 0 rgba(255, 244, 228, 0.1);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s ease,
+    box-shadow 0.48s ease;
+}
+
+.footer-social-dock:hover {
+  transform: scale(1.02);
+  border-color: rgba(226, 176, 126, 0.36);
+  box-shadow:
+    0 24px 54px rgba(8, 4, 2, 0.52),
+    0 0 36px -14px rgba(214, 156, 102, 0.32);
+}
+
+.footer-social-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(242, 224, 202, 0.16);
+  background: rgba(242, 224, 202, 0.05);
+  color: #efe2d2;
+  transition:
+    transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.36s ease,
+    border-color 0.36s ease,
+    color 0.36s ease,
+    box-shadow 0.42s ease;
+}
+
+.footer-social-orb:hover {
+  transform: translateY(-8px) scale(1.12);
+}
+
+.footer-social-orb:hover svg {
+  animation: socialOrbWiggle 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-social-orb.orb-whatsapp:hover {
+  background: rgba(37, 211, 102, 0.22);
+  border-color: rgba(74, 228, 130, 0.72);
+  color: #79f2a4;
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34), 0 0 22px rgba(37, 211, 102, 0.42);
+}
+
+.footer-social-orb.orb-phone:hover,
+.footer-social-orb.orb-shop:hover,
+.footer-social-orb.orb-lab:hover {
+  background: linear-gradient(135deg, #dba36f 0%, #c08351 100%);
+  border-color: rgba(248, 212, 168, 0.85);
+  color: #1c120b;
+  box-shadow: 0 12px 28px rgba(207, 149, 98, 0.38), 0 0 24px rgba(229, 183, 135, 0.45);
+}
+
+/* Giant Cursor-Spotlight Outlined `chetrefyl©` Wordmark */
+.footer-spotlight-stage {
+  --fx: -999px;
+  --fy: -999px;
+  position: relative;
+  width: 100%;
+  padding: clamp(14px, 2.6vw, 34px) 0 clamp(20px, 3vw, 40px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  border-top: 1px solid rgba(242, 224, 202, 0.08);
+}
+
+.footer-spotlight-base,
+.footer-spotlight-lit {
+  grid-area: 1 / 1;
+  font-family: var(--serif);
+  font-size: clamp(68px, 15vw, 230px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.footer-spotlight-base em,
+.footer-spotlight-lit em {
+  font-style: normal;
+  font-size: 0.56em;
+  vertical-align: super;
+  margin-left: 4px;
+}
+
+.footer-spotlight-base {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(242, 224, 202, 0.13);
+}
+
+.footer-spotlight-lit {
+  color: transparent;
+  background: radial-gradient(
+    260px circle at var(--fx) var(--fy),
+    #fff7ec 0%,
+    #eac090 34%,
+    #cf9562 58%,
+    transparent 76%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1.2px transparent;
+  filter: drop-shadow(0 0 12px rgba(226, 174, 120, 0.3));
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .footer-connect-col {
+    align-items: flex-start;
+  }
+
+  .footer-social-dock {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .footer-social-orb {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* On touch devices with no mouse hover, show a soft permanent golden sheen */
+@media (hover: none), (pointer: coarse) {
+  .footer-spotlight-lit {
+    background: linear-gradient(
+      90deg,
+      rgba(207, 149, 98, 0.18),
+      rgba(235, 190, 142, 0.42) 50%,
+      rgba(207, 149, 98, 0.18)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: none;
+  }
+
+  .footer-social-orb:hover {
+    transform: none;
+  }
+}

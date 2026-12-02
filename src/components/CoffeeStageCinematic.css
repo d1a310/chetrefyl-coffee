@@ -1,0 +1,133 @@
+.coffee-cinematic-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #160b06;
+}
+
+/* Blurred edge fill keeps the full square reference shot visible in the wide desktop stage. */
+.coffee-cinematic-ambient {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background: url("/media/coffee-pour-poster.webp") center 52% / cover no-repeat;
+  filter: blur(28px) brightness(.43) saturate(.9);
+  transform: scale(1.08);
+}
+
+.coffee-cinematic-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  filter: contrast(1.045) saturate(1.04);
+  transform: translateZ(0);
+}
+
+.coffee-cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(12, 6, 3, .12), transparent 18%, transparent 78%, rgba(12, 6, 3, .24)),
+    radial-gradient(ellipse at 50% 48%, transparent 58%, rgba(11, 5, 2, .23) 100%);
+}
+
+.coffee-cinematic-film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.coffee-cinematic-corner,
+.coffee-cinematic-status {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+  color: rgba(245, 225, 201, .88);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .76);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.coffee-cinematic-corner {
+  bottom: 18px;
+  gap: 9px;
+}
+.coffee-cinematic-corner-left { left: 20px; }
+.coffee-cinematic-corner-right { right: 20px; }
+.coffee-cinematic-corner b {
+  color: #e4b77d;
+  font: 400 17px/1 Georgia, serif;
+}
+.coffee-cinematic-corner i {
+  width: 22px;
+  height: 1px;
+  background: rgba(225, 180, 125, .8);
+}
+.coffee-cinematic-corner-right b { font-size: 14px; }
+
+.coffee-cinematic-status {
+  top: 17px;
+  left: 18px;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(220, 178, 128, .35);
+  border-radius: 999px;
+  background: rgba(27, 15, 9, .67);
+  backdrop-filter: blur(12px);
+  font-size: 7px;
+  letter-spacing: 1.1px;
+}
+.coffee-cinematic-status i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #b88a56;
+  box-shadow: 0 0 10px rgba(222, 166, 100, .65);
+}
+.coffee-cinematic-status i.active {
+  background: #f1bd73;
+  box-shadow: 0 0 13px rgba(255, 183, 95, .95);
+}
+
+@media (max-width: 760px) {
+  .coffee-cinematic-status {
+    top: 10px;
+    left: 10px;
+    padding: 7px 9px;
+    font-size: 6px;
+  }
+  .coffee-cinematic-corner {
+    bottom: 12px;
+    gap: 6px;
+    font-size: 6px;
+  }
+  .coffee-cinematic-corner-left { left: 11px; }
+  .coffee-cinematic-corner-right { right: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-cinematic-video { display: none; }
+  .coffee-cinematic-stage {
+    background: #160b06 url("/media/coffee-pour-poster.webp") center / contain no-repeat;
+  }
+}

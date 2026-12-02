@@ -1,0 +1,10 @@
+{
+  "hdr": "/hdr/studio.hdr",
+  "models": {
+    "sack": "/models/sack.glb",
+    "scoop": "/models/scoop.glb",
+    "grinder": "/models/grinder.glb",
+    "mug": "/models/mug.glb",
+    "bean": "/models/coffee_bean_opt.glb"
+  }
+}

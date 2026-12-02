@@ -1,0 +1,409 @@
+/* =========================================================================
+   CHETREFYL© RAZOR-SHARP TRUE 3D EXTRUDED FLASHING LOGO OPENING SPLASH
+   Frameless sculpted 3D logo + separated golden bloom + FLIP flight directly
+   into the live top-left navbar logo slot as the warm espresso veil dissolves.
+========================================================================= */
+
+/* Pure 3D spatial sweep landing at crisp 1:1 scale before FLIP takeoff */
+@keyframes intro3DTurn {
+  0% {
+    transform: translateZ(-70px) rotateY(-24deg) rotateX(12deg) scale(0.92);
+  }
+  30% {
+    transform: translateZ(-14px) rotateY(-10deg) rotateX(5deg) scale(0.98);
+  }
+  62% {
+    transform: translateZ(6px) rotateY(15deg) rotateX(-5deg) scale(1);
+  }
+  86% {
+    transform: translateZ(0px) rotateY(-2deg) rotateX(1deg) scale(1);
+  }
+  100% {
+    transform: translateZ(0px) rotateY(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+/* Razor-sharp rhythmic blink on front face (NO blurry halo covering the text!) */
+@keyframes introFaceBlink {
+  0% {
+    opacity: 0.05;
+  }
+  11% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0.14;
+  }
+  35% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.18;
+  }
+  61% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.28;
+  }
+  86%, 100% {
+    opacity: 1;
+  }
+}
+
+/* Dedicated warm luminous glow layer tucked behind the sharp front face */
+@keyframes introGlowBlink {
+  0% {
+    opacity: 0;
+  }
+  11% {
+    opacity: 0.85;
+  }
+  21% {
+    opacity: 0.12;
+  }
+  35% {
+    opacity: 0.96;
+  }
+  46% {
+    opacity: 0.16;
+  }
+  61% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.26;
+  }
+  86% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+/* Synchronized blink for the 10 copper 3D extrusion layers */
+@keyframes introExtrudeBlink {
+  0% {
+    opacity: calc(var(--layer-op) * 0.14);
+  }
+  11% {
+    opacity: var(--layer-op);
+  }
+  21% {
+    opacity: calc(var(--layer-op) * 0.26);
+  }
+  35% {
+    opacity: var(--layer-op);
+  }
+  46% {
+    opacity: calc(var(--layer-op) * 0.3);
+  }
+  61% {
+    opacity: var(--layer-op);
+  }
+  72% {
+    opacity: calc(var(--layer-op) * 0.42);
+  }
+  86%, 100% {
+    opacity: var(--layer-op);
+  }
+}
+
+/* Synchronized warm candlelit backglow pulse */
+@keyframes introAuraBlink {
+  0% {
+    opacity: 0.08;
+    transform: scale(0.84);
+  }
+  11% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  21% {
+    opacity: 0.16;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 0.88;
+    transform: scale(1.08);
+  }
+  46% {
+    opacity: 0.22;
+    transform: scale(0.95);
+  }
+  61% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  72% {
+    opacity: 0.34;
+    transform: scale(0.98);
+  }
+  86%, 100% {
+    opacity: 0.82;
+    transform: scale(1.03);
+  }
+}
+
+/* Specular gold sheen sweeping strictly across the masked 3D silhouette */
+@keyframes introSheenGlide {
+  0%, 48% {
+    background-position: -140% 0;
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.75;
+  }
+  88% {
+    background-position: 220% 0;
+    opacity: 0.65;
+  }
+  100% {
+    background-position: 240% 0;
+    opacity: 0;
+  }
+}
+
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    132deg,
+    #e8a848 0%,
+    #cc822b 30%,
+    #98541e 64%,
+    #5a2f12 100%
+  );
+  opacity: 1;
+  transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* During FLIP morph, the veil dissolves smoothly while the 3D logo flies to navbar */
+.intro-splash.is-morphing {
+  pointer-events: none;
+}
+
+.intro-splash.is-morphing .intro-backdrop,
+.intro-splash.is-morphing .intro-splash-grain,
+.intro-splash.is-morphing .intro-backglow,
+.intro-splash.is-morphing .intro-floor-glow,
+.intro-splash.is-morphing .intro-skip-btn {
+  opacity: 0 !important;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-splash.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-splash-grain {
+  display: none;
+}
+
+.intro-backglow {
+  position: absolute;
+  width: min(680px, 96vw);
+  height: min(460px, 68vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 174, 114, 0.28) 0%,
+    rgba(186, 110, 54, 0.12) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: introAuraBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Perspective Stage + FLIP Flight Vector */
+.intro-scene {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1150px;
+  perspective-origin: 50% 48%;
+  transition:
+    transform 0.82s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.25s ease 0.62s;
+}
+
+.intro-splash.is-morphing .intro-scene {
+  transform: translate3d(var(--fly-x, 0px), var(--fly-y, 0px), 0) scale(var(--fly-scale, 0.22));
+  opacity: 0;
+}
+
+.intro-splash.is-exiting .intro-scene {
+  transform: scale(1.06);
+  opacity: 0;
+}
+
+/* True 3D Logo Pivot Container */
+.intro-logo-3d {
+  position: relative;
+  width: clamp(270px, 44vw, 440px);
+  aspect-ratio: 992 / 599;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: intro3DTurn 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-logo-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  backface-visibility: visible;
+}
+
+/* Soft depth shadow cast behind the extruded 3D sculpture */
+.intro-logo-backshadow {
+  transform: translate3d(0, 8px, -14px) scale(1.02);
+  opacity: 0.24;
+  transition: opacity 0.35s ease;
+}
+
+.intro-splash.is-morphing .intro-logo-backshadow,
+.intro-splash.is-morphing .intro-logo-glow {
+  opacity: 0 !important;
+}
+
+/* 6 crisp metallic-copper Z-depth extrusion slices */
+.intro-logo-extrude {
+  transform: translateZ(var(--z));
+  opacity: var(--layer-op);
+  animation: introExtrudeBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Separate golden bloom halo BEHIND the razor-sharp face so typography stays ultra-crisp */
+.intro-logo-glow {
+  transform: translateZ(-0.6px) scale(1.025);
+  filter: blur(8px);
+  animation: introGlowBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Razor-sharp crisp front face — zero heavy glow blur washing over letters */
+.intro-logo-face {
+  transform: translateZ(0px);
+  animation: introFaceBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Specular gold sheen masked strictly to the logo silhouette */
+.intro-logo-sheen {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(1px);
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 248, 234, 0.42) 48%,
+    rgba(235, 186, 130, 0.22) 56%,
+    transparent 72%
+  );
+  background-size: 240% 100%;
+  -webkit-mask-image: url("/media/chetrefyl-logo-cutout.png");
+  mask-image: url("/media/chetrefyl-logo-cutout.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  animation: introSheenGlide 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Soft floating amber light reflection positioned outside FLIP box geometry */
+.intro-floor-glow {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  margin-left: calc(clamp(190px, 34vw, 320px) * -0.5);
+  width: clamp(190px, 34vw, 320px);
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(226, 168, 114, 0.28) 0%,
+    rgba(186, 110, 54, 0.08) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  animation: introAuraBlink 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-skip-btn {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 4;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 224, 202, 0.16);
+  background: rgba(28, 20, 14, 0.56);
+  backdrop-filter: blur(10px);
+  color: #cbb8a4;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-skip-btn:hover {
+  border-color: rgba(229, 183, 135, 0.55);
+  color: #fff8ee;
+  background: rgba(207, 149, 98, 0.18);
+}
+
+@media (max-width: 640px) {
+  .intro-logo-3d {
+    width: clamp(240px, 74vw, 330px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-logo-3d,
+  .intro-logo-face,
+  .intro-logo-glow,
+  .intro-logo-extrude,
+  .intro-logo-sheen,
+  .intro-backglow,
+  .intro-floor-glow {
+    animation: none !important;
+  }
+
+  .intro-logo-3d {
+    transform: rotateY(-8deg) rotateX(3deg);
+  }
+
+  .intro-logo-face {
+    opacity: 1;
+  }
+
+  .intro-logo-glow {
+    opacity: 0.45;
+  }
+}
