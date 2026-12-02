@@ -94,51 +94,6 @@
   cursor: pointer;
 }
 
-/* Interactive Studio Camera Angle Switcher */
-.stage-camera-presets {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 6;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(34, 18, 8, 0.9);
-  border: 1px solid rgba(255, 224, 162, 0.36);
-  box-shadow: 0 12px 28px rgba(18, 8, 2, 0.36);
-}
-
-.stage-camera-presets button {
-  min-height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #f3dfbe;
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition:
-    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.3s ease,
-    transform 0.25s ease;
-}
-
-.stage-camera-presets button:hover:not(.is-active) {
-  color: #fffaf0;
-  background: rgba(244, 186, 98, 0.16);
-}
-
-.stage-camera-presets button.is-active {
-  background: linear-gradient(135deg, #f2be6e 0%, #d48c3e 100%);
-  color: #24140a;
-  box-shadow: 0 4px 12px rgba(240, 176, 86, 0.32);
-}
-
 @media (pointer: coarse), (max-width: 900px) {
   .coffee-3d-stage {
     cursor: default;
@@ -147,23 +102,6 @@
 
   .coffee-3d-stage canvas {
     touch-action: pan-y !important;
-  }
-}
-
-@media (max-width: 760px) {
-  .stage-camera-presets {
-    top: auto;
-    bottom: 10px;
-    right: 10px;
-    transform: none;
-    padding: 3px;
-    gap: 2px;
-  }
-
-  .stage-camera-presets button {
-    min-height: 30px;
-    padding: 0 10px;
-    font-size: 10px;
   }
 }
 

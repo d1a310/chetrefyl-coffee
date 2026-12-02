@@ -20,25 +20,10 @@ import {
 import GlbAsset from "./stage3d/GlbAsset";
 import "./CoffeeStage3D.css";
 
-const CAMERA_PRESETS = {
-  studio: {
-    label: "Stüdyo",
-    pos: [0.05, 0.41, 4.92],
-    target: [0.02, -0.18, 0.0],
-    sway: 0.045,
-  },
-  macro: {
-    label: "Yakın",
-    pos: [0.56, 0.28, 3.02],
-    target: [0.1, -0.38, 0.14],
-    sway: 0.022,
-  },
-  top: {
-    label: "Üstten",
-    pos: [0.06, 2.48, 2.38],
-    target: [0.0, -0.76, 0.14],
-    sway: 0.018,
-  },
+const STUDIO_CAMERA = {
+  pos: [0.05, 0.41, 4.92],
+  target: [0.02, -0.18, 0.0],
+  sway: 0.045,
 };
 
 const _targetPos = new THREE.Vector3();
@@ -136,13 +121,9 @@ class StageErrorBoundary extends Component {
  * mobile stages, tablets & desktops, subtle pour-time focus pull, and immediate
  * yield on desktop Orbit drag.
  */
-function CinematicCameraRig({ controlsRef, cameraPreset = "studio", isPouring = false }) {
+function CinematicCameraRig({ controlsRef, isPouring = false }) {
   const userInteractingRef = useRef(false);
   const startTimeRef = useRef(null);
-
-  useEffect(() => {
-    userInteractingRef.current = false;
-  }, [cameraPreset]);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -162,24 +143,18 @@ function CinematicCameraRig({ controlsRef, cameraPreset = "studio", isPouring = 
     if (startTimeRef.current === null) startTimeRef.current = elapsed;
     const t = elapsed - startTimeRef.current;
 
-    const preset = CAMERA_PRESETS[cameraPreset] || CAMERA_PRESETS.studio;
     const aspect = state.size.width / Math.max(1, state.size.height);
     const aspectScale = aspect < 1.35 ? Math.min(1.42, 1.35 / Math.max(0.75, aspect)) : 1;
 
     const pushProgress = Math.min(1, t / 3.6);
-    const introOffset = cameraPreset === "studio" ? 1 - Math.pow(1 - pushProgress, 3) : 1;
-    const pourZoom = isPouring && cameraPreset === "studio" ? -0.2 : 0;
+    const introOffset = 1 - Math.pow(1 - pushProgress, 3);
+    const pourZoom = isPouring ? -0.2 : 0;
 
-    const baseZ =
-      (preset.pos[2] + (1 - introOffset) * 0.38 + pourZoom) *
-      (cameraPreset === "top" ? Math.min(1.22, aspectScale) : aspectScale);
-    const baseY =
-      preset.pos[1] +
-      (1 - introOffset) * 0.05 +
-      (cameraPreset === "studio" ? (aspectScale - 1) * 0.2 : 0);
+    const baseZ = (STUDIO_CAMERA.pos[2] + (1 - introOffset) * 0.38 + pourZoom) * aspectScale;
+    const baseY = STUDIO_CAMERA.pos[1] + (1 - introOffset) * 0.05 + (aspectScale - 1) * 0.2;
 
-    const swayX = preset.pos[0] + Math.sin(t * 0.34) * preset.sway;
-    const swayY = baseY + Math.cos(t * 0.27) * (preset.sway * 0.35);
+    const swayX = STUDIO_CAMERA.pos[0] + Math.sin(t * 0.34) * STUDIO_CAMERA.sway;
+    const swayY = baseY + Math.cos(t * 0.27) * (STUDIO_CAMERA.sway * 0.35);
 
     const smooth = 1 - Math.exp(-Math.min(delta, 0.05) * 4.4);
 
@@ -187,7 +162,7 @@ function CinematicCameraRig({ controlsRef, cameraPreset = "studio", isPouring = 
     state.camera.position.lerp(_targetPos, smooth);
 
     if (controlsRef.current) {
-      _targetLook.set(preset.target[0], preset.target[1], preset.target[2]);
+      _targetLook.set(STUDIO_CAMERA.target[0], STUDIO_CAMERA.target[1], STUDIO_CAMERA.target[2]);
       controlsRef.current.target.lerp(_targetLook, smooth);
       controlsRef.current.update();
     }
@@ -236,7 +211,6 @@ export default function CoffeeStage3D({
   const controlsRef = useRef(null);
   const bakeTimerRef = useRef(null);
   const glCleanupRef = useRef(null);
-  const [cameraPreset, setCameraPreset] = useState("studio");
   const [webglReady] = useState(() => detectWebGLSupport());
   const [contextLost, setContextLost] = useState(false);
   const [remountKey, setRemountKey] = useState(0);
@@ -484,7 +458,6 @@ export default function CoffeeStage3D({
 
             <CinematicCameraRig
               controlsRef={controlsRef}
-              cameraPreset={cameraPreset}
               isPouring={isPouring}
             />
           </Suspense>
@@ -497,23 +470,6 @@ export default function CoffeeStage3D({
           mode={mode}
           onRetry={handleManualRecover}
         />
-      )}
-
-      {/* Sleek Studio Camera Angle Selector (works smoothly on phone, tablet & desktop) */}
-      {!contextLost && (
-        <div className="stage-camera-presets" role="group" aria-label="Kamera açısı seç">
-          {Object.entries(CAMERA_PRESETS).map(([key, preset]) => (
-            <button
-              key={key}
-              type="button"
-              className={cameraPreset === key ? "is-active" : ""}
-              onClick={() => setCameraPreset(key)}
-              aria-pressed={cameraPreset === key}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
       )}
 
       <div className="coffee-3d-vignette" aria-hidden="true" />
