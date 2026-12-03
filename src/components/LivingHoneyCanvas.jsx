@@ -1,10 +1,9 @@
 import "./LivingHoneyCanvas.css";
+import ScrollCoffeePour from "./ScrollCoffeePour";
 
 /**
- * Razor-sharp, zero-blur, bright honey-gold ↔ caramel ↔ roasted coffee shifting backdrop.
- * Uses ZERO <canvas>, ZERO JS animation loops, and ZERO filter: blur() — pure GPU
- * compositor opacity crossfades between crisp HD CSS gradients inside `contain: strict`
- * for locked 60–120fps across desktop, tablet, and mobile.
+ * Razor-sharp, zero-blur, bright honey-gold ↔ caramel ↔ roasted coffee shifting backdrop
+ * paired with a 60fps scroll-driven pouring espresso & filling crystal barista glass cup.
  */
 export default function LivingHoneyCanvas({ variant = "home" }) {
   return (
@@ -13,6 +12,7 @@ export default function LivingHoneyCanvas({ variant = "home" }) {
       <div className="lh-layer lh-layer-2" />
       <div className="lh-layer lh-layer-3" />
       <div className="lh-satin-sheen" />
+      <ScrollCoffeePour active={variant !== "lab"} />
     </div>
   );
 }
