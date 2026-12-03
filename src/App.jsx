@@ -19,6 +19,7 @@ import IntroSplash from "./components/IntroSplash";
 import BrandLogo from "./components/BrandLogo";
 import SiteFooter from "./components/SiteFooter";
 import LivingHoneyCanvas from "./components/LivingHoneyCanvas";
+import ExtractionCinemaSection from "./components/ExtractionCinemaSection";
 import ScrollToTopOrb from "./components/ScrollToTopOrb";
 import {
   QualityMetricsBento,
@@ -483,6 +484,9 @@ function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* APPLE / NESPRESSO PINNED SCROLL ESPRESSO EXTRACTION STUDIO */}
+      <ExtractionCinemaSection />
 
       {/* STORY */}
       <section className="story-section" id="story">

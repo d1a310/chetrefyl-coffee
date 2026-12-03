@@ -1,0 +1,410 @@
+/* =========================================================================
+   CHETREFYL© APPLE / NESPRESSO PINNED ESPRESSO EXTRACTION CINEMA SECTION
+   - Native CSS sticky scroll track (zero layout thrash, zero pin-spacer jumps)
+   - Retina studio fluid <canvas> active ONLY while section is in viewport
+========================================================================= */
+
+.extraction-cinema-track {
+  position: relative;
+  width: 100%;
+  height: 265vh;
+  border-top: 1px solid rgba(255, 228, 178, 0.34);
+  border-bottom: 1px solid rgba(255, 228, 178, 0.34);
+  background: #0f0703;
+}
+
+.extraction-cinema-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(56% 64% at 72% 52%, rgba(182, 98, 34, 0.24) 0%, rgba(76, 36, 12, 0.12) 48%, transparent 76%),
+    radial-gradient(48% 50% at 18% 24%, rgba(138, 74, 26, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #140a05 0%, #0d0603 54%, #150a05 100%);
+  color: #fff8ee;
+}
+
+.extraction-cinema-inner {
+  width: min(1340px, 88%);
+  margin: 0 auto;
+  padding-top: 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+}
+
+/* LEFT EDITORIAL COLUMN */
+.extraction-copy-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.extraction-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f6c97e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.extraction-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5b959;
+  box-shadow: 0 0 12px rgba(245, 185, 89, 0.85);
+}
+
+.extraction-heading {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 74px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #fff8ee;
+}
+
+.extraction-heading em {
+  font-style: italic;
+  background: linear-gradient(120deg, #ffe7b3 0%, #eca549 44%, #fff3d4 74%, #d98c39 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: honeyTextShimmer 9s ease-in-out infinite;
+}
+
+.extraction-lead {
+  max-width: 46ch;
+  color: #d9c5ae;
+  font-size: 13px;
+  line-height: 1.78;
+}
+
+/* 3 SCROLL-SYNCED EXTRACTION CHAPTERS */
+.extraction-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.extraction-step-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: rgba(38, 20, 9, 0.45);
+  border: 1px solid rgba(255, 224, 168, 0.12);
+  opacity: 0.48;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.extraction-step-card.is-active {
+  opacity: 1;
+  transform: translate3d(6px, 0, 0);
+  background: linear-gradient(135deg, rgba(66, 35, 15, 0.82) 0%, rgba(38, 20, 9, 0.9) 100%);
+  border-color: rgba(255, 216, 144, 0.48);
+  box-shadow:
+    0 16px 36px rgba(8, 3, 1, 0.45),
+    inset 0 1px 0 rgba(255, 242, 212, 0.18);
+}
+
+.extraction-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: #ffd996;
+  background: rgba(240, 178, 84, 0.14);
+  border: 1px solid rgba(255, 220, 156, 0.3);
+}
+
+.extraction-step-card.is-active .extraction-step-num {
+  background: linear-gradient(135deg, #f4be68, #cf8332);
+  color: #211005;
+  font-weight: 700;
+  border-color: transparent;
+}
+
+.extraction-step-body strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff6e8;
+}
+
+.extraction-step-body p {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: #cbb59c;
+}
+
+.extraction-step-range {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #eab260;
+  white-space: nowrap;
+}
+
+/* TELEMETRY + PROGRESS BAR */
+.extraction-telemetry {
+  margin-top: 4px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(28, 14, 6, 0.72);
+  border: 1px solid rgba(255, 224, 168, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.extraction-telemetry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.extraction-metrics-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #cbb49a;
+}
+
+.extraction-metrics-inline b {
+  color: #ffe2a4;
+  font-weight: 700;
+}
+
+.extraction-live-ml {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffd584;
+  letter-spacing: 0.4px;
+}
+
+.extraction-progress-rail {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 228, 178, 0.14);
+}
+
+.extraction-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(0.05);
+  background: linear-gradient(90deg, #b86b23 0%, #f0b254 55%, #fff0c2 100%);
+  will-change: transform;
+}
+
+.extraction-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.extraction-scroll-hint {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #b79e84;
+}
+
+.extraction-lab-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #ffd992;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 217, 146, 0.45);
+  transition: gap 0.35s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.extraction-lab-cta:hover {
+  gap: 13px;
+  color: #fffaf0;
+  border-bottom-color: #fffaf0;
+}
+
+/* RIGHT STUDIO CANVAS STAGE */
+.extraction-stage-col {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.extraction-studio-frame {
+  position: relative;
+  width: min(500px, 100%);
+  aspect-ratio: 520 / 600;
+  max-height: min(76svh, 620px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #100703;
+  border: 1px solid rgba(255, 224, 166, 0.34);
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.65),
+    0 0 70px -18px rgba(235, 158, 66, 0.34),
+    inset 0 1px 0 rgba(255, 244, 216, 0.24);
+}
+
+.extraction-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.extraction-frame-badge {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 9, 4, 0.72);
+  border: 1px solid rgba(255, 222, 162, 0.28);
+  color: #ffe3ab;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  pointer-events: none;
+}
+
+.extraction-frame-corner {
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  color: rgba(255, 232, 190, 0.56);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  pointer-events: none;
+}
+
+/* TABLET & MOBILE ERGONOMICS — COMPACT, FULL-CLARITY, ZERO OVERFLOW */
+@media (max-width: 980px) {
+  .extraction-cinema-track {
+    height: 235vh;
+  }
+
+  .extraction-cinema-sticky {
+    min-height: 0;
+  }
+
+  .extraction-cinema-inner {
+    width: calc(100% - 28px);
+    padding-top: 62px;
+    padding-bottom: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  /* Put the macro pouring studio front-and-center on mobile, with live telemetry crisp below */
+  .extraction-stage-col {
+    order: 1;
+  }
+
+  .extraction-copy-col {
+    order: 2;
+    gap: 10px;
+  }
+
+  .extraction-heading {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+
+  .extraction-heading br,
+  .extraction-lead {
+    display: none;
+  }
+
+  .extraction-heading em {
+    margin-left: 0.24em;
+  }
+
+  .extraction-studio-frame {
+    width: min(390px, 100%);
+    max-height: 46svh;
+    border-radius: 22px;
+  }
+
+  /* Show only the currently active extraction step on mobile to preserve clean vertical space */
+  .extraction-step-card {
+    display: none;
+    padding: 10px 13px;
+    transform: none !important;
+  }
+
+  .extraction-step-card.is-active {
+    display: grid;
+  }
+
+  .extraction-telemetry {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .extraction-live-ml {
+    font-size: 18px;
+  }
+
+  .extraction-metrics-inline {
+    font-size: 9px;
+    gap: 10px;
+  }
+
+  .extraction-scroll-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .extraction-studio-frame {
+    max-height: 43svh;
+  }
+
+  .extraction-step-body p {
+    font-size: 10.5px;
+  }
+}
