@@ -277,17 +277,26 @@
 
 .extraction-studio-frame {
   position: relative;
-  width: min(500px, 100%);
-  aspect-ratio: 520 / 600;
-  max-height: min(76svh, 620px);
+  width: min(465px, 100%);
+  aspect-ratio: 896 / 1200;
+  max-height: min(78svh, 640px);
   border-radius: 28px;
   overflow: hidden;
-  background: #100703;
+  background: #0d0603;
   border: 1px solid rgba(255, 224, 166, 0.34);
   box-shadow:
     0 36px 90px rgba(0, 0, 0, 0.65),
     0 0 70px -18px rgba(235, 158, 66, 0.34),
     inset 0 1px 0 rgba(255, 244, 216, 0.24);
+}
+
+.extraction-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .extraction-canvas {
@@ -364,7 +373,9 @@
   }
 
   .extraction-studio-frame {
-    width: min(390px, 100%);
+    width: auto;
+    height: 46svh;
+    max-width: 100%;
     max-height: 46svh;
     border-radius: 22px;
   }

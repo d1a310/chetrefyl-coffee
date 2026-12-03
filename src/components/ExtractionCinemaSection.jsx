@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./ExtractionCinemaSection.css";
 
-const LOGICAL_W = 520;
-const LOGICAL_H = 600;
+const EMPTY_PLATE_SRC = "/media/extraction-empty.jpg";
+const FULL_PLATE_SRC = "/media/extraction-full.jpg";
 
 const EXTRACTION_STEPS = [
   {
@@ -26,596 +26,246 @@ const EXTRACTION_STEPS = [
   },
 ];
 
-// Deterministic effervescent micro-bubbles so zero allocations happen during rAF
-const MICRO_BUBBLES = Array.from({ length: 64 }, (_, i) => ({
-  seedX: ((i * 73) % 100) / 100,
-  seedY: ((i * 41) % 100) / 100,
-  radius: 0.8 + ((i * 19) % 16) * 0.1,
-  speed: 0.35 + ((i * 29) % 20) * 0.035,
-  alpha: 0.25 + ((i * 13) % 15) * 0.035,
-}));
+const VERTEX_SHADER = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+  vUv = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`;
 
-/**
- * Helper: horizontal radius of the inner borosilicate tasting chamber at a given y
- */
-function getInnerRadiusAtY(y) {
-  // Inner rim y=256 (rx=96) -> widest belly y=365 (rx=102) -> curved bottom y=476 (rx=52)
-  const t = Math.max(0, Math.min(1, (y - 256) / (476 - 256)));
-  if (t < 0.5) {
-    const u = t / 0.5;
-    return 96 + Math.sin(u * Math.PI * 0.5) * 6;
-  }
-  const u = (t - 0.5) / 0.5;
-  return 102 - Math.pow(u, 1.85) * 52;
+// Dual-Plate Hasselblad Studio Photo + Real-Time PBR Viscous Espresso Stream & Rising Cellular Crema Shader
+const FRAGMENT_SHADER = `
+precision highp float;
+
+varying vec2 vUv;
+uniform sampler2D uEmptyTex;
+uniform sampler2D uFullTex;
+uniform float uProgress;
+uniform float uVelocity;
+uniform float uTime;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
 }
 
-/**
- * Traces the inner double-wall tasting glass path on ctx
- */
-function traceInnerCupPath(ctx, cx) {
-  ctx.beginPath();
-  ctx.moveTo(cx - 96, 256);
-  ctx.bezierCurveTo(cx - 105, 345, cx - 102, 435, cx - 50, 470);
-  ctx.quadraticCurveTo(cx, 486, cx + 50, 470);
-  ctx.bezierCurveTo(cx + 102, 435, cx + 105, 345, cx + 96, 256);
-  ctx.closePath();
-}
-
-/**
- * Traces the outer borosilicate crystal vessel path on ctx
- */
-function traceOuterCupPath(ctx, cx) {
-  ctx.beginPath();
-  ctx.moveTo(cx - 110, 248);
-  ctx.bezierCurveTo(cx - 120, 355, cx - 114, 456, cx - 72, 504);
-  ctx.quadraticCurveTo(cx, 522, cx + 72, 504);
-  ctx.bezierCurveTo(cx + 114, 456, cx + 120, 355, cx + 110, 248);
-  ctx.closePath();
-}
-
-/**
- * Draws a photorealistic studio macro espresso extraction & double-wall crystal cup frame
- */
-function drawExtractionFrame(ctx, progress, velocity, time) {
-  const cx = LOGICAL_W * 0.5;
-  ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-  const fillRatio = 0.04 + progress * 0.96;
-  const surfaceY = 468 - fillRatio * (468 - 278); // rises from 468 -> 278
-  const surfaceRx = getInnerRadiusAtY(surfaceY);
-  const surfaceRy = 9.5 + (1 - fillRatio) * 2.5;
-  const cremaThickness = 7 + fillRatio * 22;
-
-  // Pour intensity: ramps in immediately, stays lush through 92%, tapers cleanly into final drops at 94-100%
-  const pourStrength =
-    progress < 0.015
-      ? 0.35 + (progress / 0.015) * 0.65
-      : progress > 0.93
-        ? Math.max(0, 1 - (progress - 0.93) / 0.068)
-        : 1;
-
-  // 1. STUDIO CYCLORAMA + VOLUMETRIC AMBER BACKLIGHT
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, LOGICAL_H);
-  bgGrad.addColorStop(0, "#120804");
-  bgGrad.addColorStop(0.65, "#190b05");
-  bgGrad.addColorStop(0.86, "#100603");
-  bgGrad.addColorStop(1, "#090301");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-  const haloIntensity = 0.32 + fillRatio * 0.16;
-  const halo = ctx.createRadialGradient(cx, 360, 18, cx, 360, 255);
-  halo.addColorStop(0, `rgba(226, 134, 48, ${haloIntensity})`);
-  halo.addColorStop(0.45, `rgba(128, 60, 18, ${haloIntensity * 0.52})`);
-  halo.addColorStop(1, "rgba(18, 8, 4, 0)");
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-
-  // 2. POLISHED DARK WALNUT ESPRESSO COUNTER + REALISTIC TABLE REFLECTION
-  const counterY = 508;
-  const counterGrad = ctx.createLinearGradient(0, counterY, 0, LOGICAL_H);
-  counterGrad.addColorStop(0, "#261308");
-  counterGrad.addColorStop(0.14, "#170b04");
-  counterGrad.addColorStop(1, "#070301");
-  ctx.fillStyle = counterGrad;
-  ctx.fillRect(0, counterY, LOGICAL_W, LOGICAL_H - counterY);
-
-  // Horizon specular edge
-  const horizonLine = ctx.createLinearGradient(40, 0, LOGICAL_W - 40, 0);
-  horizonLine.addColorStop(0, "rgba(255, 220, 160, 0)");
-  horizonLine.addColorStop(0.5, "rgba(255, 224, 166, 0.32)");
-  horizonLine.addColorStop(1, "rgba(255, 220, 160, 0)");
-  ctx.fillStyle = horizonLine;
-  ctx.fillRect(0, counterY, LOGICAL_W, 1.2);
-
-  // Warm amber caustic reflection cast onto the glossy bar counter
-  const tableGlow = ctx.createRadialGradient(cx, 528, 8, cx, 536, 135);
-  tableGlow.addColorStop(0, `rgba(232, 148, 56, ${0.18 + fillRatio * 0.22})`);
-  tableGlow.addColorStop(0.55, "rgba(96, 44, 14, 0.14)");
-  tableGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.save();
-  ctx.translate(cx, 528);
-  ctx.scale(1.35, 0.32);
-  ctx.translate(-cx, -528);
-  ctx.fillStyle = tableGlow;
-  ctx.beginPath();
-  ctx.arc(cx, 528, 135, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // Deep contact shadow directly under glass pedestal
-  const contactShadow = ctx.createRadialGradient(cx, 512, 12, cx, 512, 92);
-  contactShadow.addColorStop(0, "rgba(4, 1, 0, 0.88)");
-  contactShadow.addColorStop(0.65, "rgba(8, 3, 1, 0.48)");
-  contactShadow.addColorStop(1, "rgba(8, 3, 1, 0)");
-  ctx.save();
-  ctx.translate(cx, 512);
-  ctx.scale(1.15, 0.18);
-  ctx.translate(-cx, -512);
-  ctx.fillStyle = contactShadow;
-  ctx.beginPath();
-  ctx.arc(cx, 512, 92, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // 3. MACHINED NAKED PORTAFILTER AT TOP OF STUDIO
-  // Polished walnut & chrome handle extending to the right
-  ctx.save();
-  const handleGrad = ctx.createLinearGradient(0, 42, 0, 68);
-  handleGrad.addColorStop(0, "#5c3419");
-  handleGrad.addColorStop(0.35, "#8f5429");
-  handleGrad.addColorStop(0.75, "#32190b");
-  handleGrad.addColorStop(1, "#160a04");
-  ctx.fillStyle = handleGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx + 80, 46);
-  ctx.lineTo(LOGICAL_W + 10, 34);
-  ctx.lineTo(LOGICAL_W + 10, 66);
-  ctx.lineTo(cx + 80, 64);
-  ctx.closePath();
-  ctx.fill();
-
-  // Chrome ferrule collar
-  const ferruleGrad = ctx.createLinearGradient(0, 44, 0, 66);
-  ferruleGrad.addColorStop(0, "#6d5238");
-  ferruleGrad.addColorStop(0.4, "#fff1d6");
-  ferruleGrad.addColorStop(0.7, "#9c7348");
-  ferruleGrad.addColorStop(1, "#2a180b");
-  ctx.fillStyle = ferruleGrad;
-  ctx.fillRect(cx + 76, 45, 22, 20);
-  ctx.restore();
-
-  // Grouphead dark anodized housing (y=0..40)
-  const headGrad = ctx.createLinearGradient(cx - 104, 0, cx + 104, 0);
-  headGrad.addColorStop(0, "#0c0502");
-  headGrad.addColorStop(0.22, "#2f190c");
-  headGrad.addColorStop(0.46, "#57321a");
-  headGrad.addColorStop(0.75, "#241208");
-  headGrad.addColorStop(1, "#0a0402");
-  ctx.fillStyle = headGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx - 104, 0);
-  ctx.lineTo(cx + 104, 0);
-  ctx.lineTo(cx + 94, 38);
-  ctx.lineTo(cx - 94, 38);
-  ctx.closePath();
-  ctx.fill();
-
-  // Machined solid-brass naked portafilter ring (y=38..74)
-  const brassGrad = ctx.createLinearGradient(cx - 86, 0, cx + 86, 0);
-  brassGrad.addColorStop(0, "#241105");
-  brassGrad.addColorStop(0.18, "#8f551e");
-  brassGrad.addColorStop(0.36, "#ffdca0");
-  brassGrad.addColorStop(0.52, "#d18b39");
-  brassGrad.addColorStop(0.74, "#683a13");
-  brassGrad.addColorStop(0.88, "#e3a252");
-  brassGrad.addColorStop(1, "#221004");
-  ctx.fillStyle = brassGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx - 88, 38);
-  ctx.lineTo(cx + 88, 38);
-  ctx.lineTo(cx + 76, 72);
-  ctx.quadraticCurveTo(cx, 78, cx - 76, 72);
-  ctx.closePath();
-  ctx.fill();
-
-  // Specular brass rim bevel
-  ctx.strokeStyle = "rgba(255, 236, 194, 0.48)";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(cx - 86, 39);
-  ctx.lineTo(cx + 86, 39);
-  ctx.stroke();
-
-  // Exposed bottomless filter basket & rich coalescing espresso extraction dome
-  const basketGrad = ctx.createLinearGradient(cx - 58, 0, cx + 58, 0);
-  basketGrad.addColorStop(0, "#1c0d04");
-  basketGrad.addColorStop(0.35, "#78441a");
-  basketGrad.addColorStop(0.5, "#caa26a");
-  basketGrad.addColorStop(0.7, "#5e3312");
-  basketGrad.addColorStop(1, "#1a0c04");
-  ctx.fillStyle = basketGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx - 58, 72);
-  ctx.quadraticCurveTo(cx, 81, cx + 58, 72);
-  ctx.lineTo(cx + 50, 82);
-  ctx.quadraticCurveTo(cx, 89, cx - 50, 82);
-  ctx.closePath();
-  ctx.fill();
-
-  // Coalescing glossy espresso extraction cone under naked basket
-  const spoutY = 83;
-  const coneGrad = ctx.createRadialGradient(cx - 4, spoutY + 4, 2, cx, spoutY + 6, 36);
-  coneGrad.addColorStop(0, "#f2b052");
-  coneGrad.addColorStop(0.45, "#6b310e");
-  coneGrad.addColorStop(1, "#1e0b03");
-  ctx.fillStyle = coneGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx - 34, spoutY);
-  ctx.bezierCurveTo(cx - 18, spoutY + 14, cx + 18, spoutY + 14, cx + 34, spoutY);
-  ctx.closePath();
-  ctx.fill();
-
-  // 4. BACK WALL OF CRYSTAL GLASS (drawn BEFORE stream & liquid for realistic refraction)
-  const backGlassGrad = ctx.createLinearGradient(cx - 112, 0, cx + 112, 0);
-  backGlassGrad.addColorStop(0, "rgba(255, 244, 224, 0.16)");
-  backGlassGrad.addColorStop(0.18, "rgba(255, 234, 198, 0.05)");
-  backGlassGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.015)");
-  backGlassGrad.addColorStop(0.82, "rgba(255, 228, 182, 0.06)");
-  backGlassGrad.addColorStop(1, "rgba(255, 244, 224, 0.15)");
-  traceOuterCupPath(ctx, cx);
-  ctx.fillStyle = backGlassGrad;
-  ctx.fill();
-
-  // Thick solid borosilicate crystal pedestal lens glow (y=474..512)
-  const baseLens = ctx.createRadialGradient(cx, 494, 4, cx, 496, 68);
-  baseLens.addColorStop(0, `rgba(244, 168, 72, ${0.22 + fillRatio * 0.25})`);
-  baseLens.addColorStop(0.6, "rgba(255, 236, 200, 0.12)");
-  baseLens.addColorStop(1, "rgba(255, 244, 224, 0.02)");
-  ctx.fillStyle = baseLens;
-  ctx.beginPath();
-  ctx.ellipse(cx, 494, 66, 16, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Back half of top glass rim ellipse
-  ctx.strokeStyle = "rgba(255, 238, 206, 0.28)";
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.ellipse(cx, 248, 110, 13.5, 0, Math.PI, Math.PI * 2);
-  ctx.stroke();
-
-  // 5. VISCOUS "MOUSE-TAIL" TIGER-STRIPED ESPRESSO STREAM (Spout -> Liquid Meniscus)
-  if (pourStrength > 0.04) {
-    const streamEnd = surfaceY + 3;
-    const steps = 44;
-    const surge = 1 + Math.min(0.34, Math.abs(velocity) * 14);
-    const leftPts = [];
-    const rightPts = [];
-
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps;
-      const y = spoutY + u * (streamEnd - spoutY);
-      // Hyperbolic gravity necking + organic viscous wave + impact flare
-      const coneNeck = 19 * Math.pow(1 - u, 3.2);
-      const impactFlare = u > 0.88 ? Math.pow((u - 0.88) / 0.12, 2) * 4.2 : 0;
-      const wave =
-        Math.sin(u * 14 - time * 9.5) * 0.55 +
-        Math.cos(u * 23 - time * 6.2) * 0.3;
-      const sway = Math.sin(u * Math.PI) * Math.sin(time * 2.8) * 1.1;
-      const halfW =
-        (4.2 + coneNeck + impactFlare + wave) * pourStrength * surge;
-
-      leftPts.push([cx + sway - halfW, y]);
-      rightPts.push([cx + sway + halfW, y]);
-    }
-
-    // Soft warm amber glow behind the pouring stream
-    const streamAura = ctx.createLinearGradient(cx - 26, 0, cx + 26, 0);
-    streamAura.addColorStop(0, "rgba(240, 166, 68, 0)");
-    streamAura.addColorStop(0.5, `rgba(240, 166, 68, ${0.18 * pourStrength})`);
-    streamAura.addColorStop(1, "rgba(240, 166, 68, 0)");
-    ctx.fillStyle = streamAura;
-    ctx.fillRect(cx - 26, spoutY, 52, streamEnd - spoutY);
-
-    // Core 3D cylindrical wet espresso body
-    ctx.beginPath();
-    ctx.moveTo(leftPts[0][0], leftPts[0][1]);
-    for (let i = 1; i <= steps; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
-    for (let i = steps; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
-    ctx.closePath();
-
-    const coreGrad = ctx.createLinearGradient(cx - 12, 0, cx + 12, 0);
-    coreGrad.addColorStop(0, "#140602");
-    coreGrad.addColorStop(0.28, "#56250b");
-    coreGrad.addColorStop(0.52, "#d88a32");
-    coreGrad.addColorStop(0.76, "#3f1907");
-    coreGrad.addColorStop(1, "#120501");
-    ctx.fillStyle = coreGrad;
-    ctx.fill();
-
-    // Helical golden-hazelnut tiger-crema filaments flowing downward
-    ctx.save();
-    ctx.clip();
-    for (let s = 0; s < 2; s++) {
-      ctx.beginPath();
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        const y = spoutY + u * (streamEnd - spoutY);
-        const x =
-          cx +
-          Math.sin(u * 18 - time * 11 + s * 2.4) * (2.6 * pourStrength);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle =
-        s === 0
-          ? `rgba(255, 214, 132, ${0.72 * pourStrength})`
-          : `rgba(218, 132, 44, ${0.65 * pourStrength})`;
-      ctx.lineWidth = s === 0 ? 2.1 : 1.5;
-      ctx.stroke();
-    }
-
-    // Razor-sharp wet studio softbox specular highlight along left stream edge
-    ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const [lx, ly] = leftPts[i];
-      const [rx] = rightPts[i];
-      const hx = lx + (rx - lx) * 0.28;
-      if (i === 0) ctx.moveTo(hx, ly);
-      else ctx.lineTo(hx, ly);
-    }
-    ctx.strokeStyle = `rgba(255, 248, 230, ${0.84 * pourStrength})`;
-    ctx.lineWidth = 1.35;
-    ctx.stroke();
-    ctx.restore();
-  } else {
-    // End-of-shot glistening espresso droplets falling into the completed crema crown
-    const dropCycle = (time * 1.35) % 1;
-    const dropY = spoutY + 8 + dropCycle * (surfaceY - spoutY - 8);
-    ctx.fillStyle = "#d98c36";
-    ctx.beginPath();
-    ctx.ellipse(cx, dropY, 2.8, 4.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#fff3d6";
-    ctx.beginPath();
-    ctx.arc(cx - 0.8, dropY - 1.2, 1, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // 6. CLIPPED 3-LAYER ESPRESSO HEART, EFFERVESCENT BUBBLES & GOLDEN CREMA INSIDE GLASS
-  ctx.save();
-  traceInnerCupPath(ctx, cx);
-  ctx.clip();
-
-  // Layer A: Deep roasted espresso liquid body
-  const espressoVert = ctx.createLinearGradient(0, surfaceY, 0, 482);
-  espressoVert.addColorStop(0, "#6b3311");
-  espressoVert.addColorStop(0.18, "#381807");
-  espressoVert.addColorStop(0.62, "#1c0a03");
-  espressoVert.addColorStop(1, "#0d0401");
-  ctx.fillStyle = espressoVert;
-  ctx.fillRect(cx - 115, surfaceY, 230, 490 - surfaceY);
-
-  // Cylindrical 3D volume shading across espresso body
-  const cylShade = ctx.createLinearGradient(cx - 102, 0, cx + 102, 0);
-  cylShade.addColorStop(0, "rgba(6, 2, 0, 0.65)");
-  cylShade.addColorStop(0.24, "rgba(196, 110, 38, 0.14)");
-  cylShade.addColorStop(0.5, "rgba(0, 0, 0, 0)");
-  cylShade.addColorStop(0.8, "rgba(224, 138, 52, 0.12)");
-  cylShade.addColorStop(1, "rgba(6, 2, 0, 0.68)");
-  ctx.fillStyle = cylShade;
-  ctx.fillRect(cx - 115, surfaceY, 230, 490 - surfaceY);
-
-  // Layer B: Buoyant rising crema micro-pearls suspended inside the espresso
-  const liquidDepth = Math.max(12, 476 - surfaceY);
-  for (let i = 0; i < MICRO_BUBBLES.length; i++) {
-    const b = MICRO_BUBBLES[i];
-    const rise = (b.seedY - time * b.speed * 0.28) % 1;
-    const normY = rise < 0 ? rise + 1 : rise;
-    const by = surfaceY + 4 + normY * Math.min(liquidDepth * 0.82, 130);
-    const maxR = getInnerRadiusAtY(by) - 8;
-    const bx = cx + (b.seedX - 0.5) * 2 * maxR;
-    ctx.fillStyle = `rgba(246, 186, 96, ${b.alpha * (1 - normY * 0.7)})`;
-    ctx.beginPath();
-    ctx.arc(bx, by, b.radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Layer C: Velvety golden-hazelnut crema collar visible through side glass wall
-  const sloshTilt = Math.max(-5.5, Math.min(5.5, velocity * 95));
-  const cremaSideGrad = ctx.createLinearGradient(
-    0,
-    surfaceY - 2,
-    0,
-    surfaceY + cremaThickness
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+    u.y
   );
-  cremaSideGrad.addColorStop(0, "#ffe5ad");
-  cremaSideGrad.addColorStop(0.35, "#e69f42");
-  cremaSideGrad.addColorStop(0.78, "#9e5519");
-  cremaSideGrad.addColorStop(1, "rgba(92, 44, 14, 0)");
-  ctx.fillStyle = cremaSideGrad;
-  ctx.beginPath();
-  ctx.moveTo(cx - 112, surfaceY + sloshTilt);
-  ctx.quadraticCurveTo(cx, surfaceY + surfaceRy, cx + 112, surfaceY - sloshTilt);
-  ctx.lineTo(cx + 112, surfaceY + cremaThickness - sloshTilt);
-  ctx.quadraticCurveTo(
-    cx,
-    surfaceY + cremaThickness + surfaceRy * 0.85,
-    cx - 112,
-    surfaceY + cremaThickness + sloshTilt
-  );
-  ctx.closePath();
-  ctx.fill();
+}
 
-  ctx.restore();
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = rot * p * 2.03;
+    a *= 0.5;
+  }
+  return v;
+}
 
-  // 7. 3D PERSPECTIVE TOP CREMA MENISCUS ELLIPSE (TIGER-MARBLED FOAM CROWN)
-  ctx.save();
-  ctx.translate(cx, surfaceY);
-  ctx.rotate(sloshTilt * 0.012);
+// Analytical inner double-wall chamber half-width measured directly from the 896x1200 studio plate
+float innerCupHalfWidth(float y) {
+  float t = clamp((y - 0.566) / (0.846 - 0.566), 0.0, 1.0);
+  return mix(0.196, 0.072, pow(t, 2.15));
+}
 
-  const meniscusGrad = ctx.createRadialGradient(-10, -2, 3, 0, 0, surfaceRx);
-  meniscusGrad.addColorStop(0, pourStrength > 0.1 ? "#3c1907" : "#fff1c7");
-  meniscusGrad.addColorStop(0.14, "#f7c772");
-  meniscusGrad.addColorStop(0.42, "#d88c33");
-  meniscusGrad.addColorStop(0.72, "#a85c1b");
-  meniscusGrad.addColorStop(0.92, "#e8a84e");
-  meniscusGrad.addColorStop(1, "#7a3d12");
+void main() {
+  vec2 uv = vUv;
+  vec3 emptyCol = texture2D(uEmptyTex, uv).rgb;
+  vec3 fullCol  = texture2D(uFullTex, uv).rgb;
 
-  ctx.fillStyle = meniscusGrad;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, surfaceRx, surfaceRy, 0, 0, Math.PI * 2);
-  ctx.fill();
+  // Fill level maps scroll 0..1 -> rising meniscus from bottom of inner chamber (0.834) up to full rim (0.5685)
+  float fill = 0.035 + clamp(uProgress, 0.0, 1.0) * 0.965;
+  float baseSurfaceY = mix(0.834, 0.5685, fill);
 
-  // Concentric golden crema ripples radiating from the central pour impact
-  for (let r = 0; r < 3; r++) {
-    const phase = ((time * 1.15 + r * 0.33) % 1);
-    const ringRx = 10 + phase * (surfaceRx - 14);
-    const ringRy = (ringRx / surfaceRx) * (surfaceRy - 1.5);
-    const alpha = (1 - phase) * (0.24 + pourStrength * 0.28);
-    ctx.strokeStyle = `rgba(255, 240, 200, ${alpha.toFixed(3)})`;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, ringRx, Math.max(1.2, ringRy), 0, 0, Math.PI * 2);
-    ctx.stroke();
+  // Pouring strength: immediate extraction start, rich steady shot through 93%, graceful final drip finish 93..100%
+  float pourStrength = smoothstep(0.0, 0.012, uProgress + 0.006) * (1.0 - smoothstep(0.925, 0.992, uProgress));
+  float surge = 1.0 + clamp(abs(uVelocity) * 14.0, 0.0, 0.34);
+
+  // Organic sloshing meniscus wave driven by scroll velocity & pour impact
+  float dxCup = uv.x - 0.498;
+  float slosh = clamp(uVelocity * 0.22, -0.011, 0.011) * (dxCup * 4.5);
+  float impactRipple = sin(abs(dxCup) * 95.0 - uTime * 8.5) * exp(-abs(dxCup) * 18.0) * 0.0022 * pourStrength;
+  float gentleWave = sin(uv.x * 26.0 + uTime * 3.4) * 0.0009 * (0.4 + pourStrength);
+  float surfaceY = baseSurfaceY + slosh + impactRipple + gentleWave;
+
+  // Photographic difference mask guarantees 0% bleed into the outer double-wall air gap!
+  float photoDiff = length(fullCol - emptyCol);
+  float halfW = innerCupHalfWidth(uv.y);
+  float analyticChamber = (1.0 - smoothstep(halfW - 0.006, halfW + 0.008, abs(dxCup)))
+                        * smoothstep(0.556, 0.568, uv.y)
+                        * (1.0 - smoothstep(0.840, 0.854, uv.y));
+  float chamberMask = analyticChamber * smoothstep(0.025, 0.095, photoDiff + 0.035 * step(0.62, uv.y));
+
+  vec3 col = emptyCol;
+
+  // 1. RISING REAL PHOTOGRAPHED ESPRESSO & CELLULAR GOLDEN TIGER-CREMA
+  if (chamberMask > 0.001 && uv.y >= surfaceY - 0.004) {
+    float liquidMask = smoothstep(surfaceY - 0.0025, surfaceY + 0.0025, uv.y) * chamberMask;
+    float cremaThick = mix(0.019, 0.0545, fill);
+
+    vec3 liquidSample;
+    if (uv.y < surfaceY + cremaThick) {
+      // Remap the real photographed cellular golden crema band (y = 0.5685..0.6230 in uFullTex)
+      // onto the current rising meniscus height so real photographic micro-foam rises smoothly!
+      float tCrema = clamp((uv.y - surfaceY) / cremaThick, 0.0, 1.0);
+      float fullCremaY = mix(0.5685, 0.6230, tCrema);
+      float widthScale = 0.194 / max(0.075, halfW);
+      float swirl = (fbm(vec2(uv.x * 22.0, tCrema * 8.0 - uTime * 0.55)) - 0.5) * 0.014 * pourStrength * (1.0 - tCrema);
+      float fullCremaX = clamp(0.498 + dxCup * widthScale + swirl, 0.306, 0.690);
+      liquidSample = texture2D(uFullTex, vec2(fullCremaX, fullCremaY)).rgb;
+
+      // Central golden crema brightening & concentric ripple sheen where the hot espresso plunges in
+      float centerGlow = exp(-abs(dxCup) * 26.0) * (1.0 - tCrema) * 0.24 * pourStrength;
+      liquidSample += vec3(0.95, 0.68, 0.30) * centerGlow;
+    } else {
+      // Deep Italian espresso heart directly from the pixel-matched full photograph
+      liquidSample = fullCol;
+    }
+
+    // Preserve real studio foreground glass reflections from the empty crystal plate
+    float emptyGlassLuma = dot(emptyCol, vec3(0.299, 0.587, 0.114));
+    vec3 preservedGlassSpec = max(vec3(0.0), emptyCol - vec3(0.11)) * smoothstep(0.14, 0.45, emptyGlassLuma) * 0.42;
+    vec3 combinedLiquid = liquidSample + preservedGlassSpec;
+
+    // Crisp warm golden meniscus rim highlight right along the liquid-glass contact line
+    float meniscusLine = exp(-pow((uv.y - surfaceY) / 0.0024, 2.0)) * chamberMask;
+    combinedLiquid += vec3(0.88, 0.62, 0.28) * meniscusLine * 0.28;
+
+    col = mix(col, combinedLiquid, liquidMask);
   }
 
-  // Glossy meniscus rim highlight where crema meets inner glass wall
-  ctx.strokeStyle = "rgba(255, 244, 214, 0.45)";
-  ctx.lineWidth = 1.1;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, surfaceRx - 0.8, surfaceRy - 0.5, 0, 0, Math.PI);
-  ctx.stroke();
-  ctx.restore();
-
-  // Tiny golden splash crown micro-droplets right at stream impact
-  if (pourStrength > 0.15) {
-    for (let d = 0; d < 4; d++) {
-      const p = (time * 2.6 + d * 0.25) % 1;
-      const arc = Math.sin(p * Math.PI);
-      const dir = d % 2 === 0 ? -1 : 1;
-      const dx = cx + dir * (5 + p * (10 + d * 3));
-      const dy = surfaceY - arc * (7 + (d % 2) * 4);
-      ctx.fillStyle = `rgba(255, 216, 138, ${(1 - p) * 0.85 * pourStrength})`;
-      ctx.beginPath();
-      ctx.arc(dx, dy, 1.4, 0, Math.PI * 2);
-      ctx.fill();
+  // 2. COALESCING PRE-INFUSION ESPRESSO DOME ON NAKED PORTAFILTER MESH (y = 0.298..0.318)
+  float spoutX = 0.498;
+  float spoutY = 0.305;
+  if (uv.y > 0.295 && uv.y < 0.332 && abs(uv.x - spoutX) < 0.095) {
+    float domeRx = 0.048 * (0.45 + 0.55 * pourStrength);
+    float domeH = 0.013 * (0.4 + 0.6 * pourStrength);
+    float normX = (uv.x - spoutX) / max(0.008, domeRx);
+    float domeBot = spoutY + domeH * max(0.0, 1.0 - normX * normX);
+    if (abs(normX) < 1.0 && uv.y >= spoutY - 0.003 && uv.y <= domeBot) {
+      float domeMask = (1.0 - smoothstep(domeBot - 0.002, domeBot + 0.002, uv.y))
+                     * smoothstep(spoutY - 0.003, spoutY + 0.003, uv.y)
+                     * (1.0 - smoothstep(0.72, 1.0, abs(normX)));
+      float spec = pow(max(0.0, 1.0 - length(vec2(normX + 0.28, (uv.y - spoutY) / max(0.003, domeH) - 0.45))), 4.0);
+      vec3 domeCol = mix(vec3(0.11, 0.04, 0.01), vec3(0.76, 0.44, 0.14), 0.35 + 0.45 * (1.0 - abs(normX)));
+      domeCol += vec3(1.0, 0.88, 0.66) * spec * 0.65;
+      col = mix(col, domeCol, domeMask);
     }
   }
 
-  // 8. FOREGROUND BOROSILICATE GLASS WALL REFLECTIONS & OPTICS
-  // Outer & inner glass contour strokes
-  traceOuterCupPath(ctx, cx);
-  ctx.strokeStyle = "rgba(255, 238, 208, 0.38)";
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
+  // 3. 3D RAY-SHADED VISCOUS "MOUSE-TAIL" ESPRESSO & TIGER-CREMA POURING STREAM
+  float streamTop = spoutY + 0.004;
+  float streamBot = surfaceY + 0.004;
+  if (pourStrength > 0.02 && uv.y >= streamTop && uv.y <= streamBot) {
+    float u = clamp((uv.y - streamTop) / max(0.01, streamBot - streamTop), 0.0, 1.0);
 
-  traceInnerCupPath(ctx, cx);
-  ctx.strokeStyle = "rgba(255, 232, 190, 0.18)";
-  ctx.lineWidth = 1.1;
-  ctx.stroke();
+    // Physical Plateau-Rayleigh / gravity-accelerated viscous taper
+    float coneNeck = 0.026 * pow(1.0 - u, 3.4);
+    float entryFlare = smoothstep(0.90, 1.0, u) * 0.0045;
+    float microWave = (sin(u * 22.0 - uTime * 11.5) * 0.0007 + cos(u * 37.0 - uTime * 7.8) * 0.0004);
+    float sway = sin(u * 3.14159) * sin(uTime * 2.6) * 0.0016;
 
-  // Left studio softbox specular reflection ribbon
-  ctx.save();
-  const leftReflect = ctx.createLinearGradient(0, 260, 0, 488);
-  leftReflect.addColorStop(0, "rgba(255, 252, 244, 0.52)");
-  leftReflect.addColorStop(0.55, "rgba(255, 244, 222, 0.24)");
-  leftReflect.addColorStop(1, "rgba(255, 236, 200, 0)");
-  ctx.strokeStyle = leftReflect;
-  ctx.lineWidth = 5.5;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(cx - 98, 268);
-  ctx.bezierCurveTo(cx - 106, 350, cx - 101, 434, cx - 64, 484);
-  ctx.stroke();
+    float streamCenter = spoutX + sway;
+    float streamHalfW = (0.0056 + coneNeck + entryFlare + microWave) * pourStrength * surge;
+    float dist = abs(uv.x - streamCenter);
 
-  // Secondary crisp inner refraction line
-  ctx.strokeStyle = "rgba(255, 248, 232, 0.22)";
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(cx - 86, 274);
-  ctx.bezierCurveTo(cx - 93, 348, cx - 89, 424, cx - 54, 464);
-  ctx.stroke();
+    if (dist < streamHalfW + 0.003) {
+      float innerEdge = max(0.0, streamHalfW - 0.0012);
+      float alpha = 1.0 - smoothstep(innerEdge, streamHalfW + 0.0018, dist);
+      // Fade bottom tip smoothly into the crema foam impact vortex
+      alpha *= 1.0 - smoothstep(0.96, 1.0, u) * 0.45;
 
-  // Right warm copper rim reflection
-  const rightReflect = ctx.createLinearGradient(0, 266, 0, 484);
-  rightReflect.addColorStop(0, "rgba(255, 222, 166, 0.34)");
-  rightReflect.addColorStop(0.6, "rgba(236, 172, 92, 0.18)");
-  rightReflect.addColorStop(1, "rgba(236, 172, 92, 0)");
-  ctx.strokeStyle = rightReflect;
-  ctx.lineWidth = 3.2;
-  ctx.beginPath();
-  ctx.moveTo(cx + 99, 270);
-  ctx.bezierCurveTo(cx + 107, 352, cx + 101, 434, cx + 65, 482);
-  ctx.stroke();
-  ctx.restore();
+      // 3D cylindrical surface normal + helical fluid striations
+      float nx = clamp((uv.x - streamCenter) / max(0.0008, streamHalfW), -0.98, 0.98);
+      float spiral = fbm(vec2(nx * 3.2 + sin(u * 16.0 - uTime * 10.5) * 0.65, u * 18.0 - uTime * 4.2));
+      float nz = sqrt(max(0.02, 1.0 - nx * nx));
+      vec3 N = normalize(vec3(nx + (spiral - 0.5) * 0.28, -0.08, nz));
 
-  // Subtle laser-etched barista graduation ticks on glass
-  const marks = [
-    { y: 410, label: "20 ML" },
-    { y: 344, label: "40 ML" },
-    { y: 282, label: "60 ML" },
-  ];
-  ctx.font = "600 8.5px Plus Jakarta Sans, sans-serif";
-  ctx.textAlign = "right";
-  marks.forEach((m) => {
-    const passed = surfaceY <= m.y + 2;
-    ctx.strokeStyle = passed
-      ? "rgba(255, 224, 158, 0.78)"
-      : "rgba(255, 236, 204, 0.28)";
-    ctx.lineWidth = passed ? 1.4 : 1;
-    ctx.beginPath();
-    ctx.moveTo(cx + 62, m.y);
-    ctx.lineTo(cx + 76, m.y);
-    ctx.stroke();
-    ctx.fillStyle = passed
-      ? "rgba(255, 232, 182, 0.88)"
-      : "rgba(255, 236, 204, 0.38)";
-    ctx.fillText(m.label, cx + 57, m.y + 3);
-  });
+      // Beer-Lambert syrupy roasted espresso + golden crema veins
+      vec3 darkCore = vec3(0.07, 0.022, 0.006);
+      vec3 amberMid = vec3(0.46, 0.21, 0.06);
+      vec3 cremaVein = vec3(0.89, 0.59, 0.22);
 
-  // Front half of top borosilicate rim ellipse (bright specular lip!)
-  ctx.strokeStyle = "rgba(255, 246, 226, 0.72)";
-  ctx.lineWidth = 2.1;
-  ctx.beginPath();
-  ctx.ellipse(cx, 248, 110, 13.5, 0, 0, Math.PI);
-  ctx.stroke();
+      vec3 streamCol = mix(darkCore, amberMid, pow(nz, 1.5) * 0.72);
+      float veinMask = smoothstep(0.46, 0.74, spiral) * (0.45 + 0.55 * nz);
+      streamCol = mix(streamCol, cremaVein, veinMask * 0.68);
 
-  ctx.strokeStyle = "rgba(255, 238, 204, 0.32)";
-  ctx.lineWidth = 1.1;
-  ctx.beginPath();
-  ctx.ellipse(cx, 256, 96, 11.5, 0, 0, Math.PI * 2);
-  ctx.stroke();
+      // Studio keylight speculars matching the brushed-brass left & right studio lights in the photo!
+      vec3 V = vec3(0.0, 0.0, 1.0);
+      vec3 L_left = normalize(vec3(-0.62, 0.22, 0.75));
+      vec3 L_right = normalize(vec3(0.68, 0.15, 0.72));
+      float specLeft = pow(max(0.0, dot(reflect(-L_left, N), V)), 78.0);
+      float specRight = pow(max(0.0, dot(reflect(-L_right, N), V)), 48.0);
+      float fresnel = pow(1.0 - nz, 3.2);
 
-  // 9. SILKY CURLING HOT AROMA STEAM WISPS (grows as hot shot fills glass)
-  if (fillRatio > 0.28) {
-    const steamAlpha = Math.min(0.42, (fillRatio - 0.28) * 0.58);
-    ctx.save();
-    ctx.lineCap = "round";
-    for (let w = 0; w < 3; w++) {
-      const baseX = cx + (w - 1) * 34;
-      const sway1 = Math.sin(time * 1.4 + w * 1.9) * 14;
-      const sway2 = Math.cos(time * 1.1 + w * 2.3) * 18;
-      const steamGrad = ctx.createLinearGradient(0, surfaceY - 10, 0, 125);
-      steamGrad.addColorStop(0, "rgba(255, 242, 218, 0)");
-      steamGrad.addColorStop(0.35, `rgba(255, 240, 212, ${steamAlpha})`);
-      steamGrad.addColorStop(1, "rgba(255, 240, 212, 0)");
-      ctx.strokeStyle = steamGrad;
-      ctx.lineWidth = 5.5 - w * 0.8;
-      ctx.beginPath();
-      ctx.moveTo(baseX, surfaceY - 8);
-      ctx.bezierCurveTo(
-        baseX + sway1,
-        surfaceY - 58,
-        baseX - sway2,
-        185,
-        baseX + sway2 * 0.6,
-        125
-      );
-      ctx.stroke();
+      streamCol += vec3(1.0, 0.93, 0.78) * specLeft * 0.92;
+      streamCol += vec3(0.96, 0.68, 0.34) * specRight * 0.42;
+      streamCol += vec3(0.75, 0.45, 0.16) * fresnel * 0.24;
+
+      col = mix(col, streamCol, alpha);
     }
-    ctx.restore();
   }
+
+  // End-of-shot glistening espresso droplet when cup reaches 93..100%
+  if (uProgress > 0.925 && uProgress < 0.998) {
+    float dropT = fract(uTime * 1.45);
+    float dropY = mix(spoutY + 0.015, surfaceY - 0.006, dropT * dropT);
+    vec2 dVec = vec2((uv.x - spoutX) * 1.35, uv.y - dropY);
+    float dR = length(dVec);
+    if (dR < 0.0075) {
+      float dMask = 1.0 - smoothstep(0.0045, 0.0075, dR);
+      vec3 dCol = mix(vec3(0.18, 0.07, 0.02), vec3(0.92, 0.62, 0.24), 1.0 - smoothstep(0.0, 0.006, dR));
+      dCol += vec3(1.0, 0.94, 0.8) * (1.0 - smoothstep(0.0, 0.003, length(dVec + vec2(0.0018, 0.0018))));
+      col = mix(col, dCol, dMask);
+    }
+  }
+
+  // 4. SUBTLE VOLUMETRIC HOT AROMA STEAM ABOVE GLASS RIM AS SHOT COMPLETES
+  float steamStrength = smoothstep(0.38, 0.95, fill) * 0.16;
+  if (steamStrength > 0.002 && uv.y > 0.33 && uv.y < 0.57 && abs(dxCup) < 0.22) {
+    float vertFade = (1.0 - smoothstep(0.49, 0.565, uv.y)) * smoothstep(0.33, 0.44, uv.y);
+    float horizFade = exp(-pow(dxCup / 0.115, 2.0));
+    vec2 steamUv = vec2(uv.x * 6.5 + sin(uv.y * 9.0 - uTime * 0.65) * 0.35, uv.y * 5.2 + uTime * 0.48);
+    float vapor = smoothstep(0.38, 0.82, fbm(steamUv));
+    col += vec3(0.98, 0.90, 0.78) * vapor * vertFade * horizFade * steamStrength;
+  }
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+function compileShader(gl, type, source) {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+function createPhotoTexture(gl, image) {
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  return tex;
 }
 
 export default function ExtractionCinemaSection() {
@@ -624,27 +274,25 @@ export default function ExtractionCinemaSection() {
   const fillBarRef = useRef(null);
   const mlTextRef = useRef(null);
   const stepRefs = useRef([]);
+  const [webglReady, setWebglReady] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
     const canvas = canvasRef.current;
     if (!track || !canvas) return undefined;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return undefined;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = LOGICAL_W * dpr;
-    canvas.height = LOGICAL_H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+    let disposed = false;
     let rafId = 0;
     let isVisible = false;
     let targetProgress = 0;
     let smoothProgress = 0;
     let velocity = 0;
     let lastActiveStep = -1;
-    const startClock = performance.now();
+    let gl = null;
+    let program = null;
+    let buffer = null;
+    let emptyTex = null;
+    let fullTex = null;
 
     const computeScrollProgress = () => {
       const rect = track.getBoundingClientRect();
@@ -669,47 +317,141 @@ export default function ExtractionCinemaSection() {
       }
     };
 
+    // Load both pixel-matched studio plates (Empty + Full) in parallel
+    const loadImg = (src) =>
+      new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+
+    let startLoop = () => {};
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const tick = (now) => {
-      if (!isVisible) {
-        rafId = 0;
-        return;
-      }
+    Promise.all([loadImg(EMPTY_PLATE_SRC), loadImg(FULL_PLATE_SRC)])
+      .then(([emptyImg, fullImg]) => {
+        if (disposed) return;
 
-      computeScrollProgress();
-      const diff = targetProgress - smoothProgress;
-      velocity = velocity * 0.8 + diff * 0.3;
-      smoothProgress += reducedMotion ? diff : diff * 0.14;
+        gl =
+          canvas.getContext("webgl2", {
+            alpha: false,
+            antialias: false,
+            powerPreference: "high-performance",
+          }) ||
+          canvas.getContext("webgl", {
+            alpha: false,
+            antialias: false,
+            powerPreference: "high-performance",
+          });
 
-      if (Math.abs(diff) < 0.0004) {
+        if (!gl) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.min(896, Math.round(448 * dpr));
+        canvas.height = Math.min(1200, Math.round(600 * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+
+        const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
+        if (!vs || !fs) return;
+
+        program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+
+        gl.useProgram(program);
+
+        buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+          gl.STATIC_DRAW
+        );
+
+        const posLoc = gl.getAttribLocation(program, "aPos");
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        emptyTex = createPhotoTexture(gl, emptyImg);
+        fullTex = createPhotoTexture(gl, fullImg);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, emptyTex);
+        gl.uniform1i(gl.getUniformLocation(program, "uEmptyTex"), 0);
+
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, fullTex);
+        gl.uniform1i(gl.getUniformLocation(program, "uFullTex"), 1);
+
+        const uProgressLoc = gl.getUniformLocation(program, "uProgress");
+        const uVelocityLoc = gl.getUniformLocation(program, "uVelocity");
+        const uTimeLoc = gl.getUniformLocation(program, "uTime");
+
+        const startClock = performance.now();
+
+        const renderGlFrame = (now) => {
+          const elapsed = reducedMotion ? 0 : (now - startClock) * 0.001;
+          gl.uniform1f(uProgressLoc, smoothProgress);
+          gl.uniform1f(uVelocityLoc, velocity);
+          gl.uniform1f(uTimeLoc, elapsed);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        };
+
+        const tick = (now) => {
+          if (disposed || !isVisible) {
+            rafId = 0;
+            return;
+          }
+
+          computeScrollProgress();
+          const diff = targetProgress - smoothProgress;
+          velocity = velocity * 0.82 + diff * 0.32;
+          smoothProgress += reducedMotion ? diff : diff * 0.14;
+
+          if (Math.abs(diff) < 0.0004) {
+            smoothProgress = targetProgress;
+          }
+
+          renderGlFrame(now);
+          syncTelemetryDom(smoothProgress);
+
+          if (!reducedMotion || Math.abs(diff) > 0.0004) {
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
+        };
+
+        startLoop = () => {
+          if (!rafId && isVisible && !disposed) {
+            rafId = window.requestAnimationFrame(tick);
+          }
+        };
+
+        computeScrollProgress();
         smoothProgress = targetProgress;
-      }
+        renderGlFrame(performance.now());
+        syncTelemetryDom(smoothProgress);
+        setWebglReady(true);
 
-      const elapsed = reducedMotion ? 0 : (now - startClock) * 0.001;
-      drawExtractionFrame(ctx, smoothProgress, velocity, elapsed);
-      syncTelemetryDom(smoothProgress);
+        if (isVisible) startLoop();
+      })
+      .catch(() => {
+        // Fallback image stays visible gracefully
+      });
 
-      if (!reducedMotion || Math.abs(diff) > 0.0004) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const startLoop = () => {
-      if (!rafId && isVisible) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    // Draw initial crisp frame immediately so there is zero blank flash
     computeScrollProgress();
-    smoothProgress = targetProgress;
-    drawExtractionFrame(ctx, smoothProgress, 0, 0);
-    syncTelemetryDom(smoothProgress);
+    syncTelemetryDom(targetProgress);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -722,19 +464,28 @@ export default function ExtractionCinemaSection() {
           rafId = 0;
         }
       },
-      { rootMargin: "180px 0px" }
+      { rootMargin: "220px 0px" }
     );
     observer.observe(track);
 
     const onScroll = () => {
-      if (reducedMotion && isVisible) startLoop();
+      computeScrollProgress();
+      if (!gl) syncTelemetryDom(targetProgress);
+      else if (reducedMotion && isVisible) startLoop();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      disposed = true;
       if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
+      if (gl) {
+        if (emptyTex) gl.deleteTexture(emptyTex);
+        if (fullTex) gl.deleteTexture(fullTex);
+        if (buffer) gl.deleteBuffer(buffer);
+        if (program) gl.deleteProgram(program);
+      }
     };
   }, []);
 
@@ -761,8 +512,8 @@ export default function ExtractionCinemaSection() {
 
             <p className="extraction-lead">
               Ekranı aşağı kaydırdıkça 9 bar basınçla süzülen taze kavrulmuş
-              espressonun çift cidarlı tadım kadehinde katman katman yükselişini
-              ve kaplan desenli kremasını canlı izle.
+              espressonun çift cidarlı kristal kadehte katman katman yükselişini
+              ve gerçek kaplan desenli kremasını canlı izle.
             </p>
 
             <div className="extraction-steps">
@@ -815,16 +566,24 @@ export default function ExtractionCinemaSection() {
             </div>
           </div>
 
-          {/* RIGHT: MACRO STUDIO FLUID EXTRACTION STAGE */}
+          {/* RIGHT: HASSELBLAD DUAL-PLATE + WEBGL2 FLUID SHADER STAGE */}
           <div className="extraction-stage-col">
             <div className="extraction-studio-frame">
+              {!webglReady && (
+                <img
+                  src={EMPTY_PLATE_SRC}
+                  alt=""
+                  className="extraction-fallback-img"
+                  aria-hidden="true"
+                />
+              )}
               <canvas
                 ref={canvasRef}
                 className="extraction-canvas"
                 aria-hidden="true"
               />
               <span className="extraction-frame-badge">
-                NAKED PORTAFILTER · DOUBLE SHOT
+                NAKED PORTAFILTER · 60 ML SHOT
               </span>
               <span className="extraction-frame-corner">
                 CHETREFYL© MACRO STUDIO
