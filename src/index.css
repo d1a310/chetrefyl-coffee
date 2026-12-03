@@ -1,4 +1,3 @@
-
 /* CSS Houdini @property tokens for living molten-honey CTA light blooms */
 @property --cta-pos-y {
   syntax: '<percentage>';
@@ -31,9 +30,12 @@
 }
 
 @keyframes honeyTextShimmer {
-  0%, 100% {
+
+  0%,
+  100% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
@@ -119,6 +121,7 @@ a {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -284,8 +287,7 @@ a {
 
 .brand:hover .brand-logo-3d-front {
   filter:
-    drop-shadow(0 2px 6px rgba(10, 5, 2, .5))
-    drop-shadow(0 0 12px rgba(229, 183, 135, .48));
+    drop-shadow(0 2px 6px rgba(10, 5, 2, .5)) drop-shadow(0 0 12px rgba(229, 183, 135, .48));
 }
 
 .brand-symbol {
@@ -314,7 +316,7 @@ a {
   letter-spacing: 2px;
 }
 
-.brand-name > span {
+.brand-name>span {
   color: var(--copper);
 }
 
@@ -381,12 +383,10 @@ a {
   gap: 11px;
   border: 1px solid rgba(226, 174, 122, .48);
   background:
-    radial-gradient(
-      var(--cta-spread-x) var(--cta-spread-y) at 50% var(--cta-pos-y),
+    radial-gradient(var(--cta-spread-x) var(--cta-spread-y) at 50% var(--cta-pos-y),
       rgba(240, 188, 132, var(--cta-bloom)),
       rgba(196, 124, 66, .22) 48%,
-      rgba(28, 19, 13, .88) 84%
-    );
+      rgba(28, 19, 13, .88) 84%);
   color: #f7e9d8;
   font-size: 9.5px;
   font-weight: 700;
@@ -410,14 +410,12 @@ a {
   inset: -1px;
   border-radius: inherit;
   padding: 1.5px;
-  background: conic-gradient(
-    from var(--cta-angle),
-    rgba(246, 206, 158, .85),
-    rgba(207, 149, 98, .25) 35%,
-    rgba(255, 232, 202, .75) 55%,
-    rgba(184, 114, 58, .2) 80%,
-    rgba(246, 206, 158, .85)
-  );
+  background: conic-gradient(from var(--cta-angle),
+      rgba(246, 206, 158, .85),
+      rgba(207, 149, 98, .25) 35%,
+      rgba(255, 232, 202, .75) 55%,
+      rgba(184, 114, 58, .2) 80%,
+      rgba(246, 206, 158, .85));
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -584,7 +582,7 @@ a {
   text-shadow: 0 2px 12px rgba(36, 18, 6, .45);
 }
 
-.hero-eyebrow > span:first-child {
+.hero-eyebrow>span:first-child {
   width: 36px;
   height: 1px;
   background: linear-gradient(90deg, #fff1c2, #f0b156);
@@ -608,7 +606,7 @@ a {
   padding-bottom: .07em;
 }
 
-.hero-title-line > span {
+.hero-title-line>span {
   display: block;
   transform-origin: left bottom;
 }
@@ -648,6 +646,7 @@ a {
   0% {
     transform: translateX(-160%) skewX(-24deg);
   }
+
   100% {
     transform: translateX(280%) skewX(-24deg);
   }
@@ -710,8 +709,8 @@ a {
   animation: primarySheen .95s var(--ease-silk) forwards;
 }
 
-.primary-button > span,
-.primary-button > svg {
+.primary-button>span,
+.primary-button>svg {
   position: relative;
   z-index: 1;
 }
@@ -899,6 +898,7 @@ a {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -937,7 +937,7 @@ a {
   border-style: dotted;
 }
 
-.hero-orbit > span {
+.hero-orbit>span {
   margin-top: -7px;
   padding: 2px 10px;
   border-radius: 999px;
@@ -1063,7 +1063,7 @@ a {
   background: rgba(213, 188, 163, .3);
 }
 
-.scroll-track > span {
+.scroll-track>span {
   display: block;
   width: 100%;
   height: 100%;
@@ -1333,7 +1333,7 @@ a {
   padding: 100px 0;
 }
 
-.origin-content > span {
+.origin-content>span {
   color: #d2a47e;
   font-size: 8px;
   letter-spacing: 2.5px;
@@ -1434,7 +1434,7 @@ a {
   animation: honeyTextShimmer 9s ease-in-out infinite;
 }
 
-.collection-heading > p {
+.collection-heading>p {
   max-width: 390px;
   padding-bottom: 8px;
   color: #fff0dc;
@@ -1474,12 +1474,10 @@ a {
   border-radius: inherit;
   pointer-events: none;
   padding: 1.5px;
-  background: radial-gradient(
-    320px circle at var(--mx) var(--my),
-    rgba(246, 205, 156, .88),
-    rgba(207, 140, 82, .38) 46%,
-    transparent 74%
-  );
+  background: radial-gradient(320px circle at var(--mx) var(--my),
+      rgba(246, 205, 156, .88),
+      rgba(207, 140, 82, .38) 46%,
+      transparent 74%);
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -1608,7 +1606,7 @@ a {
   padding: 20px 6px 0;
 }
 
-.collection-info > span {
+.collection-info>span {
   color: var(--copper);
   font-size: 9px;
   font-weight: 700;
@@ -1760,7 +1758,7 @@ a {
   animation: honeyTextShimmer 9s ease-in-out infinite;
 }
 
-.lab-content > p {
+.lab-content>p {
   max-width: 410px;
   margin-top: 26px;
   color: #ead8c3;
@@ -1872,12 +1870,12 @@ a {
   font-size: 19px;
 }
 
-.experience-card > svg {
+.experience-card>svg {
   color: #9e653c;
   transition: transform .55s var(--ease-silk);
 }
 
-.experience-card:hover > svg {
+.experience-card:hover>svg {
   transform: rotate(-10deg) scale(1.12);
 }
 
@@ -1946,7 +1944,7 @@ a {
   padding: 80px 20px;
 }
 
-.final-content > span {
+.final-content>span {
   color: #d0a47e;
   font-size: 8px;
   letter-spacing: 3px;
@@ -2006,7 +2004,7 @@ a {
   gap: 19px;
 }
 
-.footer-right > span {
+.footer-right>span {
   color: #a99b8b;
   font-size: 8px;
   letter-spacing: 2px;
@@ -2045,6 +2043,7 @@ a {
     transform: scale(.9);
     opacity: .55;
   }
+
   to {
     transform: scale(1.12);
     opacity: 1;
@@ -2052,9 +2051,12 @@ a {
 }
 
 @keyframes cardFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) rotate(0);
   }
+
   50% {
     transform: translateY(-12px) rotate(4deg);
   }
@@ -2064,9 +2066,11 @@ a {
   0% {
     transform: translateX(-100%);
   }
+
   50% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(100%);
   }
@@ -2076,6 +2080,7 @@ a {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -2215,7 +2220,7 @@ a {
     letter-spacing: 1.6px;
   }
 
-  .hero-eyebrow > span:first-child {
+  .hero-eyebrow>span:first-child {
     width: 25px;
   }
 
@@ -2279,7 +2284,7 @@ a {
     height: 105px;
   }
 
-  .hero-orbit > span {
+  .hero-orbit>span {
     font-size: 5px;
     letter-spacing: .7px;
   }
@@ -2426,7 +2431,7 @@ a {
     font-size: 51px;
   }
 
-  .collection-heading > p {
+  .collection-heading>p {
     font-size: 10px;
   }
 
@@ -2578,6 +2583,7 @@ a {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -2898,7 +2904,7 @@ body,
   .hero-description,
   .story-copy p,
   .origin-content p,
-  .collection-heading > p,
+  .collection-heading>p,
   .lab-content p,
   .experience-card p,
   .final-content p {
@@ -3098,7 +3104,9 @@ body,
 }
 
 /* Touch devices — disable hover-only cursor glow & keep clean taps */
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
+
   .hero-pointer-glow,
   .collection-card::after {
     display: none;

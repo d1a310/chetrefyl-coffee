@@ -396,7 +396,7 @@ export default function CoffeeLab() {
         .fromTo(
           ".blend-stage, .blend-control",
           { y: 28, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12 },
+          { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.12, clearProps: "transform" },
           "-=0.45"
         );
 
@@ -799,7 +799,7 @@ export default function CoffeeLab() {
       <section className="blend-workspace" id="blend-studio-workspace">
 
         {/* REAL-TIME THREE-DIMENSIONAL COFFEE STUDIO */}
-        <div className="blend-stage">
+        <div className={`blend-stage ${isPouring ? "is-pouring" : ""}`}>
           <div className="blend-stage-header">
             <div>
               <span>THE BLEND STUDIO / 001</span>
